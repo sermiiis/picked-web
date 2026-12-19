@@ -301,6 +301,15 @@ html[data-layout="center"] body::before {
   transform: translateY(1.5rem);
 }
 
+.gate {
+  min-height: 100svh;
+  padding: var(--spacing-6) var(--site-gutter);
+  text-align: center;
+}
+.gate__form {
+  width: min(100%, 18rem);
+}
+
 .noscript {
   max-width: var(--site-measure);
   margin: 4rem auto;

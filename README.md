@@ -57,3 +57,10 @@ Při omezení pohybu v systému (`prefers-reduced-motion`) se scéna nehýbe a o
 ## Až budou první zakázky
 
 Sekce „Naše práce“ zatím chybí, protože na webu nemají být vymyšlené projekty. Až budou první hotové zakázky, přidá se jako další stránka nebo sekce na úvod.
+
+## Zámek s PINem (dokud web není hotový)
+
+Před webem je okno s PINem (`src/Gate.tsx`). V kódu je jen otisk PINu (`src/pin.ts`), samotný PIN ne. Obsah webu se stáhne až po zadání správného PINu a prohlížeč si ho zapamatuje. Je to ochrana proti běžným návštěvníkům a vyhledávačům, ne proti někomu, kdo umí číst zdrojový kód.
+
+- Změnit PIN: `npm run pin -- 1234`, pak commit a push.
+- **Při spuštění webu:** `npm run pin -- off`, smazat `public/robots.txt`, v `index.html` odebrat `<meta name="robots">` a vrátit plný `<title>` a `<meta name="description">` (najdeš je v historii gitu).
