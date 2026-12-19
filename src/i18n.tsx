@@ -788,7 +788,9 @@ export function LangProvider({ children }: { children: ReactNode }) {
       ?.setAttribute("content", t.description);
     window.localStorage.setItem("picked-lang", lang);
     const url = new URL(window.location.href);
-    url.searchParams.set("lang", lang);
+    // Czech is the default, so its address stays clean; EN and DE keep ?lang= for shareable links.
+    if (lang === "cs") url.searchParams.delete("lang");
+    else url.searchParams.set("lang", lang);
     window.history.replaceState(null, "", url);
   }, [lang, t]);
   const value = useMemo(() => ({ lang, setLang, t }), [lang, t]);
