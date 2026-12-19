@@ -1,0 +1,32 @@
+{
+  "name": "picked-web",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Web Picked Studio",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@astryxdesign/core": "^0.7.29",
+    "@astryxdesign/theme-gothic": "^0.7.29",
+    "@fontsource-variable/fustat": "^5.3.1",
+    "@react-three/fiber": "^9.8.2",
+    "@stylexjs/stylex": "^0.19.2",
+    "gsap": "^3.15.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.187.0"
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "^0.7.29",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@types/three": "^0.187.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "typescript": "^5.9.3",
+    "vite": "^8.4.4"
+  }
+}

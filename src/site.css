@@ -1,0 +1,409 @@
+/* Hallmark · shape: six pages, each a run of full-height stops, the points re-forming per stop and across pages · genre: atmospheric · theme: custom (Astryx Gothic, by request) · job: hire · idea: "Out of thousands of points, one is picked: the field becomes the brand" · vibe: "dark, exact, points in flight, one lime"
+ * paper: oklch(0.18 0.006 220) · accent: one lime, the picked point · display: Fustat 800 (the wordmark) · body: Fustat · hero: the wordmark and "studio" built from points on the right, the headline on the dark left · nav: wordmark, one action and a menu button that opens big numbered page links over the whole screen · footer: wordmark, page links, language switch, back to top · imagery: the point field and a slot for the founder photo · signature: the points pouring from shape to shape as you scroll and as you change page, and a try-it page where the visitor spells their own name in them
+ * axes: dark/grotesk-sans/neutral · posture: Poster · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V5 · weakest: S, no client work yet; the try-it page lets a visitor see the craft on their own name instead of made-up projects */
+/* Astryx exception, on the record: the 3D canvas, the scroll stops, the service marks and the photo slot need this file.
+ * Every colour and size below is a token: Astryx variables, declared once in :root. */
+
+:root {
+  /* Page tokens, mapped onto the Astryx Gothic theme. */
+  --site-paper: var(--color-background-body);
+  --site-paper-2: var(--color-background-card);
+  --site-ink: var(--color-text-primary);
+  --site-rule: var(--color-border);
+  --site-focus: var(--color-accent);
+  --site-measure: 34rem;
+  --site-container: 76rem;
+  --site-gutter: clamp(1.25rem, 4vw, 3rem);
+  --site-nav-h: 4.75rem;
+  /* The one picked colour: the lime of the i-dot. */
+  --site-pick: oklch(0.92 0.2 125);
+  --site-ink-2: var(--color-text-secondary);
+
+
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--site-nav-h) + var(--spacing-4));
+  background: var(--site-paper);
+}
+body {
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+/* A dark wash on the text side only, so copy stays readable over the light. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  transition: opacity 0.8s ease-out;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklab, var(--site-paper) 94%, transparent) 0%,
+    color-mix(in oklab, var(--site-paper) 88%, transparent) 46%,
+    transparent 72%
+  );
+}
+
+:focus-visible {
+  outline: 2px solid var(--site-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+
+a:active {
+  opacity: 0.8;
+}
+:disabled,
+[aria-disabled="true"] {
+  cursor: not-allowed;
+}
+
+h1,
+h2,
+h3 {
+  overflow-wrap: break-word;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+/* The 3D scene sits fixed behind everything and never takes the pointer. */
+.scene {
+  position: fixed !important;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(14px);
+  background: color-mix(in oklab, var(--site-paper) 70%, transparent);
+  border-block-end: 1px solid var(--site-rule);
+}
+
+main,
+.footer {
+  position: relative;
+  z-index: 2;
+}
+
+/* One stop on the camera's route: a full screen, content capped and centred. */
+.stop {
+  min-height: 100svh;
+  width: 100%;
+  max-width: var(--site-container);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+.stop--hero {
+  min-height: calc(100svh - var(--site-nav-h));
+}
+/* On narrow screens the display size would split a long word mid-letter. */
+.stop--hero h1 {
+  font-size: min(var(--text-display-1-size), 11vw);
+  hyphens: manual;
+}
+.stop--tall {
+  min-height: 120svh;
+}
+.stop__inner {
+  max-width: var(--site-measure);
+}
+/* Lists, questions and prices keep to the left half: the points take shape on the right. */
+.stop__inner--wide {
+  max-width: 40rem;
+}
+
+/* The intro: the logo in points fills the screen, the line and the action sit under it. */
+.stop--intro {
+  min-height: calc(100svh - var(--site-nav-h));
+  text-align: center;
+}
+.intro__text {
+  max-width: 52rem;
+}
+/* Centred and full-width sections take the wash off, so the points show whole. */
+html[data-layout="center"] body::before {
+  opacity: 0;
+}
+.stop__inner--full {
+  max-width: none;
+  width: 100%;
+}
+
+/* A service or price card: the card face over the field, a lime stroke on top. */
+.tile {
+  height: 100%;
+  background: color-mix(in oklab, var(--site-paper-2) 88%, transparent);
+  backdrop-filter: blur(6px);
+}
+.tile__more {
+  max-width: var(--site-measure);
+}
+
+/* One step of the timeline: a rule with the number on it. */
+.step {
+  padding-block-start: var(--spacing-4);
+  border-block-start: 1px solid var(--site-rule);
+}
+.step__n {
+  color: var(--site-pick);
+}
+
+/* The try-it controls: wide enough for a long company name. */
+.play {
+  max-width: 28rem;
+}
+
+/* Slot for the founder's photo until the real one arrives. */
+.about__photo {
+  width: 7.5rem;
+  aspect-ratio: 1;
+  border: 1px dashed var(--site-rule);
+  border-radius: var(--radius-container);
+  background: var(--site-paper-2);
+  text-align: center;
+}
+
+/* A row's mark: a short lime stroke. */
+.ray {
+  display: block;
+  width: 1.75rem;
+  height: 0.1875rem;
+  margin-block-start: 0.8rem;
+  border-radius: var(--radius-full);
+  background: var(--site-pick);
+}
+
+.price {
+  color: var(--site-pick);
+  white-space: nowrap;
+}
+
+/* The bar: a bigger wordmark, the page links spread across the middle in the brand face. */
+.nav > nav {
+  min-height: var(--site-nav-h);
+  padding-inline: var(--site-gutter);
+}
+
+/* The full-screen menu: big numbered page links on the left, contact and language on the right.
+   It sits under the bar, so the logo and the close button stay where they were. */
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 9;
+  padding: calc(var(--site-nav-h) + var(--spacing-8)) var(--site-gutter) var(--spacing-8);
+  background: color-mix(in oklab, var(--site-paper) 90%, transparent);
+  backdrop-filter: blur(18px);
+  overflow-y: auto;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.35s ease, visibility 0s linear 0.35s;
+}
+.menu[data-open] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s ease, visibility 0s;
+}
+.menu__inner {
+  width: 100%;
+  max-width: var(--site-container);
+  margin: auto;
+}
+.menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.menu__list li {
+  opacity: 0;
+  transform: translateY(1rem);
+  transition: opacity 0.4s ease, transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.menu[data-open] .menu__list li {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(0.06s + var(--i) * 0.05s);
+}
+.menu__link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--spacing-3);
+  font-family: var(--font-family-body);
+  font-size: clamp(2.25rem, 6vw, 4.75rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--site-ink-2);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  min-width: 0;
+  transition: color 0.2s ease, transform 0.3s ease;
+}
+.menu__link:hover,
+.menu__link[aria-current="page"] {
+  color: var(--site-pick);
+}
+.menu__link:hover {
+  transform: translateX(0.4rem);
+}
+.menu__link:focus-visible {
+  outline: 2px solid var(--site-pick);
+  outline-offset: 4px;
+  transition: none;
+}
+.menu__n {
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--site-pick);
+}
+.menu__cta {
+  display: none;
+}
+.menu-open,
+.menu-open body {
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .menu,
+  .menu[data-open],
+  .menu__list li,
+  .menu[data-open] .menu__list li,
+  .menu__link {
+    transition: none;
+  }
+  .menu__list li {
+    transform: none;
+  }
+}
+
+.footer {
+  width: 100%;
+  max-width: var(--site-container);
+  margin-inline: auto;
+  padding-inline: var(--site-gutter);
+}
+
+/* The one reveal: only hidden once the script has started it. */
+.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(1.5rem);
+}
+
+.noscript {
+  max-width: var(--site-measure);
+  margin: 4rem auto;
+  padding-inline: var(--site-gutter);
+}
+
+@media (max-width: 64rem) {
+  /* On small screens the light sits behind the text, so the wash covers it all. */
+  body::before {
+    background: color-mix(in oklab, var(--site-paper) 62%, transparent);
+  }
+  .stop,
+  .stop--tall {
+    min-height: auto;
+  }
+  .stop--hero,
+  .stop--intro {
+    min-height: calc(100svh - var(--site-nav-h));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js-reveal [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* The scene arrives softly once its first frame is ready, instead of popping in. */
+.scene canvas {
+  animation: scene-in 1.6s ease-out both;
+}
+@keyframes scene-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene canvas { animation: none; }
+}
+
+/* Wordmark: "picked" with the picked colour as the i-dot, then "studio". */
+.logo {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3em;
+  color: var(--site-ink);
+  font-family: var(--font-family-body);
+  line-height: 1;
+  white-space: nowrap;
+}
+.logo--md { font-size: 2.1rem; }
+.logo--lg { font-size: 2.6rem; }
+.logo__word {
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+.logo__i {
+  position: relative;
+  display: inline-block;
+  width: 0.17em;
+  height: 0.52em;
+  margin-inline: 0.035em 0.04em;
+  background: currentColor;
+  vertical-align: baseline;
+}
+.logo__i::before {
+  content: "";
+  position: absolute;
+  left: -0.025em;
+  bottom: calc(100% + 0.09em);
+  width: 0.22em;
+  height: 0.22em;
+  background: var(--site-pick);
+}
+.logo__sub {
+  font-size: 0.5em;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: var(--site-ink-2);
+}
+
+/* Phones: the wordmark, the action and the menu button share one row. */
+@media (max-width: 30rem) {
+  .nav .logo--md { font-size: 1.45rem; }
+  .nav__wide { display: none; }
+  .menu__cta { display: flex; }
+}
+@media (max-width: 30rem) {
+  /* The try-it choices: a step smaller so four colour names fit a phone without cutting. */
+  .play .astryx-segmented-control-item {
+    padding-inline: var(--spacing-2);
+    font-size: 0.875rem;
+  }
+}
+
+/* The home page's way on: each row names a page; the name turns lime on hover. */
+.index__name {
+  transition: color 0.2s;
+}
+a:hover .index__name,
+li:hover .index__name {
+  color: var(--site-pick);
+}
