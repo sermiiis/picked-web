@@ -19,7 +19,7 @@ export const LANG_LABEL: Record<Lang, string> = {
 // UI (see Placeholder in App.tsx) so nobody mistakes them for real details.
 export const CONTACT = {
   email: "info@picked.cz",
-  phone: "+420 000 000 000",
+  phone: "+420\u00a0777\u00a0902\u00a0229",
   ico: "00000000",
   name: "[Jméno / Name]",
 };
@@ -164,7 +164,7 @@ const cs: Copy = {
   },
   pricing: {
     head: "Ceník",
-    intro: "Tady je, od čeho začínáme. Přesnou cenu řekneme po prvním hovoru.",
+    intro: "Tady je, od čeho začínáme. Přesnou cenu pošleme, až nám napíšete svou představu.",
     from: "od",
     list: [
       {
@@ -190,12 +190,12 @@ const cs: Copy = {
     head: "Jak spolupráce probíhá",
     list: [
       {
-        name: "Hovor",
-        text: "Řeknete nám svou představu: co firma dělá, pro koho a na co se máme zaměřit.",
+        name: "E-mail",
+        text: "Pošlete nám e-mailem svou představu: co firma dělá, pro koho, na co se máme zaměřit a třeba i weby, které se vám líbí.",
       },
       {
         name: "Návrh a nabídka",
-        text: "Po konzultaci vytvoříme návrh, jak by web mohl vypadat. Společně doladíme, co přidat a co dát pryč, a představíme cenovou nabídku.",
+        text: "Podle vaší představy vytvoříme návrh, jak by web mohl vypadat. Společně doladíme, co přidat a co dát pryč, a představíme cenovou nabídku.",
       },
       {
         name: "Tvorba",
@@ -210,7 +210,7 @@ const cs: Copy = {
   about: {
     head: "Kdo za Picked stojí",
     role: "Designer",
-    text: "Tři roky se věnuji navrhování webů, log a reklamních předmětů. Každý projekt vedu od prvního hovoru až po hotovou věc, takže víte, s kým mluvíte. A když se to firmě hodí, přidám pohyb a 3D, jaké vidíte i tady.",
+    text: "Tři roky se věnuji navrhování webů, log a reklamních předmětů. Každý projekt vedu od prvního e-mailu až po hotovou věc, takže víte, s kým mluvíte. A když se to firmě hodí, přidám pohyb a 3D, jaké vidíte i tady.",
     photo: "Místo pro fotku",
     more: "Více o nás",
     skillsHead: "Co dělám",
@@ -305,11 +305,11 @@ const cs: Copy = {
   },
   closing: {
     head: "Máte nápad? Pojďme ho probrat.",
-    line: "Stačí pár vět o firmě. Ozveme se a domluvíme krátký hovor.",
+    line: "Stačí pár vět o firmě e-mailem. Ozveme se s návrhem dalšího postupu.",
   },
   contact: {
     head: "Kontakt",
-    line: "Napište pár vět o firmě a o tom, co potřebujete. Ozveme se a domluvíme krátký hovor.",
+    line: "Pro kontakt použijte e-mail nebo telefon. Svou představu nám ideálně pošlete e-mailem: pár vět o firmě a o tom, co potřebujete.",
     email: "E-mail",
     phone: "Telefon",
     ico: "IČO",
@@ -386,7 +386,7 @@ const en: Copy = {
   },
   pricing: {
     head: "Pricing",
-    intro: "Here is where we start. We give an exact price after the first call.",
+    intro: "Here is where we start. We send an exact price once you write us your idea.",
     from: "from",
     list: [
       {
@@ -412,12 +412,12 @@ const en: Copy = {
     head: "How we work together",
     list: [
       {
-        name: "Call",
-        text: "You tell us your idea: what the business does, for whom and what we should focus on.",
+        name: "Email",
+        text: "Email us your idea: what the business does, for whom, what we should focus on, and perhaps sites you like.",
       },
       {
         name: "Design and quote",
-        text: "After the consultation we design how the site could look. Together we decide what to add and what to drop, and we present a quote.",
+        text: "Based on your idea we design how the site could look. Together we decide what to add and what to drop, and we present a quote.",
       },
       {
         name: "Build",
@@ -432,7 +432,7 @@ const en: Copy = {
   about: {
     head: "Who is behind Picked",
     role: "Designer",
-    text: "For three years I have been designing websites, logos and promotional items. I take every project from the first call to the finished work, so you always know who you are talking to. And where it suits the business, I add motion and 3D like you see here.",
+    text: "For three years I have been designing websites, logos and promotional items. I take every project from the first email to the finished work, so you always know who you are talking to. And where it suits the business, I add motion and 3D like you see here.",
     photo: "Space for a photo",
     more: "More about us",
     skillsHead: "What I do",
@@ -527,11 +527,11 @@ const en: Copy = {
   },
   closing: {
     head: "Got an idea? Let's talk it through.",
-    line: "A few sentences about the business are enough. We reply and set up a short call.",
+    line: "A few sentences about the business by email are enough. We reply with the next steps.",
   },
   contact: {
     head: "Contact",
-    line: "Write a few sentences about the business and what you need. We reply and set up a short call.",
+    line: "Reach us by email or phone. Ideally, email us your idea: a few sentences about the business and what you need.",
     email: "Email",
     phone: "Phone",
     ico: "Company ID",
@@ -608,7 +608,7 @@ const de: Copy = {
   },
   pricing: {
     head: "Preise",
-    intro: "Hier fangen wir an. Den genauen Preis nennen wir nach dem ersten Gespräch.",
+    intro: "Hier fangen wir an. Den genauen Preis schicken wir, sobald Sie uns Ihre Vorstellung schreiben.",
     from: "ab",
     list: [
       {
@@ -634,12 +634,12 @@ const de: Copy = {
     head: "So läuft die Zusammenarbeit",
     list: [
       {
-        name: "Gespräch",
-        text: "Sie erzählen uns Ihre Vorstellung: was die Firma macht, für wen und worauf wir uns konzentrieren sollen.",
+        name: "E-Mail",
+        text: "Sie schicken uns Ihre Vorstellung per E-Mail: was die Firma macht, für wen, worauf wir uns konzentrieren sollen und gern auch Websites, die Ihnen gefallen.",
       },
       {
         name: "Entwurf und Angebot",
-        text: "Nach der Beratung entwerfen wir, wie die Website aussehen könnte. Gemeinsam entscheiden wir, was dazukommt und was wegfällt, und legen ein Angebot vor.",
+        text: "Nach Ihrer Vorstellung entwerfen wir, wie die Website aussehen könnte. Gemeinsam entscheiden wir, was dazukommt und was wegfällt, und legen ein Angebot vor.",
       },
       {
         name: "Umsetzung",
@@ -654,7 +654,7 @@ const de: Copy = {
   about: {
     head: "Wer hinter Picked steht",
     role: "Designer",
-    text: "Seit drei Jahren gestalte ich Websites, Logos und Werbeartikel. Jedes Projekt begleite ich vom ersten Gespräch bis zum fertigen Ergebnis, Sie wissen also immer, mit wem Sie sprechen. Und wo es zur Firma passt, kommen Bewegung und 3D dazu, wie Sie sie hier sehen.",
+    text: "Seit drei Jahren gestalte ich Websites, Logos und Werbeartikel. Jedes Projekt begleite ich von der ersten E-Mail bis zum fertigen Ergebnis, Sie wissen also immer, mit wem Sie sprechen. Und wo es zur Firma passt, kommen Bewegung und 3D dazu, wie Sie sie hier sehen.",
     photo: "Platz für ein Foto",
     more: "Mehr über uns",
     skillsHead: "Was ich mache",
@@ -749,11 +749,11 @@ const de: Copy = {
   },
   closing: {
     head: "Eine Idee? Sprechen wir darüber.",
-    line: "Ein paar Sätze über die Firma reichen. Wir antworten und vereinbaren ein kurzes Gespräch.",
+    line: "Ein paar Sätze über die Firma per E-Mail reichen. Wir antworten mit den nächsten Schritten.",
   },
   contact: {
     head: "Kontakt",
-    line: "Schreiben Sie ein paar Sätze über die Firma und was Sie brauchen. Wir antworten und vereinbaren ein kurzes Gespräch.",
+    line: "Erreichen Sie uns per E-Mail oder Telefon. Am besten schicken Sie uns Ihre Vorstellung per E-Mail: ein paar Sätze über die Firma und was Sie brauchen.",
     email: "E-Mail",
     phone: "Telefon",
     ico: "Firmen-ID",

@@ -720,7 +720,12 @@ function Contact() {
         <Text type="large">{CONTACT.email}</Text>
       </a>,
     ],
-    [t.contact.phone, <Placeholder value={CONTACT.phone} />],
+    [
+      t.contact.phone,
+      <a className="contact__mail" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>
+        <Text type="large">{CONTACT.phone}</Text>
+      </a>,
+    ],
     [t.contact.ico, <Placeholder value={CONTACT.ico} />],
     [t.contact.where, <Text type="large">{t.contact.whereValue}</Text>],
   ];

@@ -60,7 +60,6 @@ V administraci Web4U najdi u domény picked.cz správu DNS záznamů.
 
 Tyhle údaje jsou zatím vzorové (žlutý štítek „vzor“):
 
-- telefon,
 - **IČO a jméno**: podnikatel je musí mít na webu uvedené,
 - fotka a jméno v sekci O nás.
 

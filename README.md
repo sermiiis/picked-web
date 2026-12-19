@@ -31,7 +31,7 @@ Všechno označené na webu žlutým štítkem „vzor“ jsou ukázkové údaje
 
 | Co | Kde |
 | --- | --- |
-| Telefon, IČO (e-mail info@picked.cz je skutečný) | `src/i18n.tsx`, objekt `CONTACT`, a `index.html` (verze bez JavaScriptu) |
+| IČO (e-mail info@picked.cz a telefon jsou skutečné) | `src/i18n.tsx`, objekt `CONTACT`, a `index.html` (verze bez JavaScriptu) |
 | Jméno a fotka | jméno v `src/i18n.tsx`, `CONTACT.name`; fotka místo prvku `about__photo` v `src/App.tsx` (komponenta `Person`) |
 | Text o vás | `src/i18n.tsx`, `about.text` a `about.skills`. Vychází z toho, co jste řekli (designer, tři roky webů, log a reklamních předmětů); zkontrolujte ho. |
 | Odpovědi v dotazech | `src/i18n.tsx`, `faq.list`. Počet kol úprav, platba a doba tvorby jsou napsané obecně („domluvíme v nabídce“); doplňte je, až je budete mít pevně dané. |
