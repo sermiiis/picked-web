@@ -342,6 +342,13 @@ function buildShape(fullKey: string, n: number, aspect: number): Shape {
   };
   if (key.startsWith("text:")) {
     const [, font, ...rest] = key.split(":");
+    if (L.portrait) {
+      // Phones: the name sits in the empty stage under the bar (site.css .play__stage, 32svh),
+      // so the controls below never cover it.
+      const h = Math.max(1, window.innerHeight);
+      const navPx = parseFloat(getComputedStyle(document.documentElement).fontSize) * 4.75;
+      L.cy = viewH * (0.5 - 0.16 - navPx / h);
+    }
     two(typed(rest.join(":") || " ", Number(font) || 0), 0.1, -0.22);
     return { pos: a, text: true, dim: 1, dimP: 0.8 };
   }

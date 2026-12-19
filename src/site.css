@@ -407,3 +407,51 @@ a:hover .index__name,
 li:hover .index__name {
   color: var(--site-pick);
 }
+
+/* Phones, upright: the try-it page works like an app. An empty stage under the bar shows the
+   name in points; the controls scroll in their own panel below it, so they never cover it. */
+.play__stage {
+  display: none;
+}
+@media (max-width: 40rem) and (orientation: portrait) {
+  .stop.stop--play {
+    height: calc(100svh - var(--site-nav-h));
+    min-height: 0;
+    padding-block: 0;
+  }
+  .stop--play > .stop__inner {
+    height: 100%;
+    max-width: none;
+    gap: 0;
+  }
+  .play__stage {
+    display: flex;
+    flex: 0 0 32svh;
+    touch-action: none;
+  }
+  .play__panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    margin-inline: calc(var(--site-gutter) * -1);
+    padding: var(--spacing-5) var(--site-gutter) var(--spacing-8);
+    border-block-start: 1px solid var(--site-rule);
+    background: color-mix(in oklab, var(--site-paper) 94%, transparent);
+  }
+  /* The panel carries its own ground, so the page wash comes off and the name shows bright. */
+  html:has(.stop--play) body::before {
+    opacity: 0;
+  }
+}
+
+/* Touch screens: every tap target at least 44 px tall (2.75rem). */
+@media (pointer: coarse) {
+  .astryx-button,
+  .astryx-segmented-control-item {
+    min-height: 2.75rem;
+  }
+  .play input {
+    min-height: 2.75rem;
+  }
+}

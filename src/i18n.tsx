@@ -81,6 +81,7 @@ export type Copy = {
     size: string;
     burst: string;
     hint: string;
+    hintTouch: string;
   };
   faq: { head: string; intro: string; list: QA[] };
   closing: { head: string; line: string };
@@ -236,7 +237,7 @@ const cs: Copy = {
   index: {
     head: "Kam dál",
     text: {
-      services: "Co pro vás uděláme a kolik to stojí. Ceny od 2 990 Kč.",
+      services: "Co pro vás uděláme a kolik to stojí. Ceny od 2\u00a0990\u00a0Kč.",
       try: "Napište název své firmy a poskládejte ho z bodů.",
       about: "Kdo za studiem stojí: tři roky webů, log a reklamy.",
       faq: "Termíny, platba, úpravy a správa webu.",
@@ -258,6 +259,7 @@ const cs: Copy = {
     size: "Velikost bodů",
     burst: "Rozpadnout",
     hint: "Najeďte myší na nápis a body uhnou.",
+    hintTouch: "Přejeďte prstem po nápisu a body uhnou.",
   },
   faq: {
     head: "Časté dotazy",
@@ -457,7 +459,7 @@ const en: Copy = {
   index: {
     head: "Where next",
     text: {
-      services: "What we make for you and what it costs. Prices from 2,990 CZK.",
+      services: "What we make for you and what it costs. Prices from 2,990\u00a0CZK.",
       try: "Type your company name and build it out of dots.",
       about: "Who is behind the studio: three years of websites, logos and print.",
       faq: "Timing, payment, changes and looking after the site.",
@@ -479,6 +481,7 @@ const en: Copy = {
     size: "Dot size",
     burst: "Scatter",
     hint: "Move the mouse over the name and the dots step aside.",
+    hintTouch: "Drag a finger across the name and the dots step aside.",
   },
   faq: {
     head: "Questions",
@@ -678,7 +681,7 @@ const de: Copy = {
   index: {
     head: "Weiter",
     text: {
-      services: "Was wir für Sie machen und was es kostet. Preise ab 2 990 CZK.",
+      services: "Was wir für Sie machen und was es kostet. Preise ab 2.990\u00a0CZK.",
       try: "Tippen Sie Ihren Firmennamen ein und bauen Sie ihn aus Punkten.",
       about: "Wer hinter dem Studio steht: drei Jahre Webs, Logos und Werbung.",
       faq: "Termine, Zahlung, Änderungen und Pflege der Website.",
@@ -700,6 +703,7 @@ const de: Copy = {
     size: "Punktgröße",
     burst: "Zerstreuen",
     hint: "Fahren Sie mit der Maus über den Namen, und die Punkte weichen aus.",
+    hintTouch: "Streichen Sie mit dem Finger über den Namen, und die Punkte weichen aus.",
   },
   faq: {
     head: "Häufige Fragen",

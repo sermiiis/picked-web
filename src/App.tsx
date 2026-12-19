@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { VStack } from "@astryxdesign/core/VStack";
@@ -39,7 +39,8 @@ const INDEX_PAGES = ["services", "try", "about", "faq"] as const;
 function usePointer() {
   useEffect(() => {
     const onPointer = (e: PointerEvent) => {
-      if (e.pointerType === "touch") return;
+      // A finger only counts on the try-it stage; elsewhere it is scrolling.
+      if (e.pointerType === "touch" && !(e.target as Element).closest?.("[data-touch-stage]")) return;
       motion.hasPointer = true;
       motion.pointerX = (e.clientX / window.innerWidth) * 2 - 1;
       motion.pointerY = -((e.clientY / window.innerHeight) * 2 - 1);
@@ -47,10 +48,19 @@ function usePointer() {
     const onLeave = () => {
       motion.hasPointer = false;
     };
+    const onLift = (e: PointerEvent) => {
+      if (e.pointerType === "touch") motion.hasPointer = false;
+    };
     document.documentElement.addEventListener("pointerleave", onLeave);
     window.addEventListener("pointermove", onPointer, { passive: true });
+    window.addEventListener("pointerdown", onPointer, { passive: true });
+    window.addEventListener("pointerup", onLift, { passive: true });
+    window.addEventListener("pointercancel", onLift, { passive: true });
     return () => {
       window.removeEventListener("pointermove", onPointer);
+      window.removeEventListener("pointerdown", onPointer);
+      window.removeEventListener("pointerup", onLift);
+      window.removeEventListener("pointercancel", onLift);
       document.documentElement.removeEventListener("pointerleave", onLeave);
     };
   }, []);
@@ -139,11 +149,14 @@ function Stop({
   children,
   wide,
   full,
+  className,
 }: {
   id: string;
   shape: string;
   children: ReactNode;
   wide?: boolean;
+  /** An extra class for a stop with its own layout (the try-it page on phones). */
+  className?: string;
   /** Uses the whole container width: cards, a timeline. The points become a quiet field. */
   full?: boolean;
 }) {
@@ -151,7 +164,7 @@ function Stop({
     <VStack
       as="section"
       id={id}
-      className="stop"
+      className={className ? `stop ${className}` : "stop"}
       vAlign="center"
       paddingBlock={10}
       data-shape={full ? "field" : shape}
@@ -597,8 +610,12 @@ function Playground() {
   );
 
   const words = name.trim() || t.trial.placeholder;
+  const touch = useMemo(() => window.matchMedia("(pointer: coarse)").matches, []);
   return (
-    <Stop id="top" shape={`text:${font}:${words}`} wide>
+    <Stop id="top" shape={`text:${font}:${words}`} wide className="stop--play">
+      {/* Phones only: an empty window under the bar where the name shows; a finger here moves the points. */}
+      <VStack className="play__stage" data-touch-stage aria-hidden="true" />
+      <VStack className="play__panel" gap={6}>
       <Intro head={t.trial.head} line={t.trial.line} level={1} />
       <VStack gap={5} className="play">
         <TextInput
@@ -631,9 +648,10 @@ function Playground() {
             }}
           />
           <Text type="supporting" color="secondary">
-            {t.trial.hint}
+            {touch ? t.trial.hintTouch : t.trial.hint}
           </Text>
         </HStack>
+      </VStack>
       </VStack>
     </Stop>
   );
