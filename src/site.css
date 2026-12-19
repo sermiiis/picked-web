@@ -455,3 +455,54 @@ li:hover .index__name {
     min-height: 2.75rem;
   }
 }
+
+/* The footer: wordmark and address, the pages as a two-column list of full rows, then the year,
+   the language and the way back up. Rows are tall enough for a thumb. */
+.footer__mail {
+  color: var(--site-ink-2);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer__mail:hover {
+  color: var(--site-pick);
+}
+.footer__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: var(--spacing-6);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.footer__link {
+  display: flex;
+  align-items: center;
+  min-height: 2.75rem;
+  border-block-end: 1px solid var(--site-rule);
+  color: var(--site-ink);
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.footer__link:hover {
+  color: var(--site-pick);
+}
+.footer__link:focus-visible,
+.footer__mail:focus-visible {
+  outline: 2px solid var(--site-focus);
+  outline-offset: 2px;
+  transition: none;
+}
+.footer__bottom {
+  padding-block-start: var(--spacing-4);
+  border-block-start: 1px solid var(--site-rule);
+}
+/* Phones: language and "back up" share the first row, edge to edge; the year goes under them. */
+@media (max-width: 30rem) {
+  .footer__tools {
+    width: 100%;
+  }
+  .footer__year {
+    order: 2;
+  }
+}

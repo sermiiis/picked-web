@@ -742,16 +742,32 @@ function Contact() {
 function Footer() {
   const { t } = useLang();
   return (
-    <VStack as="footer" className="footer" gap={4} paddingBlock={8}>
+    <VStack as="footer" className="footer" gap={6} paddingBlock={8}>
       <Divider />
-      <HStack className="footer__inner" hAlign="between" vAlign="center" gap={4} wrap="wrap">
-        <Logo size="lg" />
-        <HStack gap={1} vAlign="center" wrap="wrap">
+      {/* Top: the wordmark and the address on one side, the pages as a two-column list on the other. */}
+      <Grid className="footer__top" columns={{ minWidth: 260, max: 2, repeat: "fit" }} gap={6}>
+        <VStack gap={3}>
+          <Logo size="lg" />
+          <a className="footer__mail" href={`mailto:${CONTACT.email}`}>
+            {CONTACT.email}
+          </a>
+        </VStack>
+        <VStack as="ul" className="footer__links" aria-label={t.navLabel}>
           {NAV_PAGES.map((p) => (
-            <Button key={p} label={t.nav[p]} variant="ghost" href={PATHS[p]} />
+            <VStack as="li" key={p}>
+              <a className="footer__link" href={PATHS[p]}>
+                {t.nav[p]}
+              </a>
+            </VStack>
           ))}
-        </HStack>
-        <HStack gap={4} vAlign="center" wrap="wrap">
+        </VStack>
+      </Grid>
+      {/* Bottom: the year on one side, the language and the way back up on the other. */}
+      <HStack className="footer__bottom" hAlign="between" vAlign="center" gap={4} wrap="wrap">
+        <Text type="supporting" color="secondary" className="footer__year">
+          © {new Date().getFullYear()} {t.footer.rights}
+        </Text>
+        <HStack className="footer__tools" gap={3} vAlign="center" hAlign="between">
           <LanguageSwitch />
           <Button
             label={t.footer.top}
@@ -761,9 +777,6 @@ function Footer() {
             }
           />
         </HStack>
-        <Text type="supporting" color="secondary">
-          © {new Date().getFullYear()} {t.footer.rights}
-        </Text>
       </HStack>
     </VStack>
   );
