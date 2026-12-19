@@ -18,7 +18,7 @@ export const LANG_LABEL: Record<Lang, string> = {
 // Placeholders the owner still has to fill in. They are marked "vzor" in the
 // UI (see Placeholder in App.tsx) so nobody mistakes them for real details.
 export const CONTACT = {
-  email: "ahoj@picked.cz",
+  email: "info@picked.cz",
   phone: "+420 000 000 000",
   ico: "00000000",
   name: "[Jméno / Name]",

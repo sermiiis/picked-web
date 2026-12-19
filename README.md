@@ -31,11 +31,11 @@ Všechno označené na webu žlutým štítkem „vzor“ jsou ukázkové údaje
 
 | Co | Kde |
 | --- | --- |
-| E-mail (`ahoj@picked.cz`), telefon, IČO | `src/i18n.tsx`, objekt `CONTACT`, a `index.html` (verze bez JavaScriptu) |
+| Telefon, IČO (e-mail info@picked.cz je skutečný) | `src/i18n.tsx`, objekt `CONTACT`, a `index.html` (verze bez JavaScriptu) |
 | Jméno a fotka | jméno v `src/i18n.tsx`, `CONTACT.name`; fotka místo prvku `about__photo` v `src/App.tsx` (komponenta `Person`) |
 | Text o vás | `src/i18n.tsx`, `about.text` a `about.skills`. Vychází z toho, co jste řekli (designer, tři roky webů, log a reklamních předmětů); zkontrolujte ho. |
 | Odpovědi v dotazech | `src/i18n.tsx`, `faq.list`. Počet kol úprav, platba a doba tvorby jsou napsané obecně („domluvíme v nabídce“); doplňte je, až je budete mít pevně dané. |
-| Doména | picked.cz je koupená; e-mail ahoj@picked.cz je potřeba u domény založit |
+| Doména | picked.cz je koupená; schránka info@picked.cz běží na webhostingu Vizitka u Web4U |
 
 Ceny (4 990, 7 990 a 2 990 Kč) jsou skutečné a štítek nemají. Mění se v `src/i18n.tsx`, `pricing.list`.
 

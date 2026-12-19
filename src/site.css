@@ -488,7 +488,8 @@ li:hover .index__name {
   color: var(--site-pick);
 }
 .footer__link:focus-visible,
-.footer__mail:focus-visible {
+.footer__mail:focus-visible,
+.contact__mail:focus-visible {
   outline: 2px solid var(--site-focus);
   outline-offset: 2px;
   transition: none;
@@ -505,4 +506,14 @@ li:hover .index__name {
   .footer__year {
     order: 2;
   }
+}
+
+/* The real address on the contact page: ink at rest, the lime pick on hover, like the footer's. */
+.contact__mail {
+  color: var(--site-ink);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+.contact__mail:hover {
+  color: var(--site-pick);
 }

@@ -714,7 +714,12 @@ function Faq() {
 function Contact() {
   const { t } = useLang();
   const rows: [string, ReactNode][] = [
-    [t.contact.email, <Placeholder value={CONTACT.email} />],
+    [
+      t.contact.email,
+      <a className="contact__mail" href={`mailto:${CONTACT.email}`}>
+        <Text type="large">{CONTACT.email}</Text>
+      </a>,
+    ],
     [t.contact.phone, <Placeholder value={CONTACT.phone} />],
     [t.contact.ico, <Placeholder value={CONTACT.ico} />],
     [t.contact.where, <Text type="large">{t.contact.whereValue}</Text>],
