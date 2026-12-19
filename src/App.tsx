@@ -726,8 +726,6 @@ function Contact() {
         <Text type="large">{CONTACT.phone}</Text>
       </a>,
     ],
-    [t.contact.ico, <Placeholder value={CONTACT.ico} />],
-    [t.contact.where, <Text type="large">{t.contact.whereValue}</Text>],
   ];
   return (
     <Stop id="top" shape="at" wide>
