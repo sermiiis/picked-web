@@ -204,13 +204,11 @@ export function Ribbon({
 
     const render = (time: number) => {
       const pp = p;
-      // the headline runs right across the page in opposite directions
-      const rise = 1 - out(span(pp, 0, 0.12));
-      const run = mix(-50, runEnd, span(pp, 0, 0.58));
-      l1.style.transform = `translate3d(${run}vw,${rise * 34}vh,0)`;
-      l2.style.transform = `translate3d(${-run}vw,${rise * 34}vh,0)`;
-      cap.style.opacity = String(1 - span(pp, 0.52, 0.57));
-      cap.style.transform = `translate(-50%,calc(-50% + ${rise * 34}vh))`;
+      // The headline starts whole in the middle, then the two lines run apart off the page.
+      const run = mix(0, runEnd, ease(span(pp, 0.02, 0.58)));
+      l1.style.transform = `translate3d(${run}vw,0,0)`;
+      l2.style.transform = `translate3d(${-run}vw,0,0)`;
+      cap.style.opacity = String(1 - span(pp, 0.03, 0.1));
       const fade = String(1 - span(pp, 0, 0.05));
       intro.forEach((el) => (el.style.opacity = fade));
       rule.style.transform = `scaleX(${ease(span(pp, 0.72, 0.86))})`;
