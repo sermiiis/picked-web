@@ -1,3 +1,4 @@
+import type { Words } from "./ribbon/works";
 import {
   createContext,
   useContext,
@@ -85,6 +86,17 @@ export type Copy = {
   };
   faq: { head: string; intro: string; list: QA[] };
   closing: { head: string; line: string };
+  /** The home intro: the two headline lines, the small caption, the labels round the edge
+   *  and the eight pieces on the ribbon (the first six land in the grid). */
+  ribbon: {
+    lines: [string, string];
+    caption: string;
+    tags: string[];
+    reel: string;
+    scroll: string;
+    works: string[];
+    words: Words;
+  };
   contact: {
     head: string;
     line: string;
@@ -306,6 +318,29 @@ const cs: Copy = {
   closing: {
     head: "Máte nápad? Pojďme ho probrat.",
     line: "Stačí pár vět o firmě e-mailem. Ozveme se s návrhem dalšího postupu.",
+  },
+  ribbon: {
+    lines: ["Weby, které si", "lidé zapamatují."],
+    caption: "Každý projekt začínáme od nuly.",
+    tags: ["Weby", "Loga", "Tiskoviny", "3D"],
+    reel: "Vyzkoušejte",
+    scroll: "Scrollujte dolů",
+    works: ["Web na míru", "Logo", "Vizuální styl", "Tiskoviny", "Program na úpravy", "Pohyb a 3D", "Vaše jméno z bodů", "Aplikace a prezentace"],
+    words: {
+      brand: "Vaše firma",
+      menu: ["O nás", "Nabídka", "Kontakt"],
+      since: "od roku 2025",
+      write: "Napište nám",
+      person: "Jméno Příjmení",
+      mail: "info@vasefirma.cz",
+      headline: "čerstvě každé ráno",
+      save: "Uložit",
+      saved: "Uloženo",
+      fields: ["Nadpis", "Fotka", "Cena"],
+      points: "bodů",
+      app: "Aplikace",
+      deck: "Prezentace",
+    },
   },
   contact: {
     head: "Kontakt",
@@ -529,6 +564,29 @@ const en: Copy = {
     head: "Got an idea? Let's talk it through.",
     line: "A few sentences about the business by email are enough. We reply with the next steps.",
   },
+  ribbon: {
+    lines: ["Websites people", "remember."],
+    caption: "Every project starts from zero.",
+    tags: ["Websites", "Logos", "Print", "3D"],
+    reel: "Try it",
+    scroll: "Scroll down",
+    works: ["Custom website", "Logo", "Visual identity", "Print", "Editing program", "Motion and 3D", "Your name in points", "Apps and decks"],
+    words: {
+      brand: "Your company",
+      menu: ["About", "Menu", "Contact"],
+      since: "since 2025",
+      write: "Write to us",
+      person: "First Last",
+      mail: "hello@yourcompany.com",
+      headline: "fresh every morning",
+      save: "Save",
+      saved: "Saved",
+      fields: ["Headline", "Photo", "Price"],
+      points: "points",
+      app: "App",
+      deck: "Deck",
+    },
+  },
   contact: {
     head: "Contact",
     line: "Reach us by email or phone. Ideally, email us your idea: a few sentences about the business and what you need.",
@@ -750,6 +808,29 @@ const de: Copy = {
   closing: {
     head: "Eine Idee? Sprechen wir darüber.",
     line: "Ein paar Sätze über die Firma per E-Mail reichen. Wir antworten mit den nächsten Schritten.",
+  },
+  ribbon: {
+    lines: ["Websites, die man", "nicht vergisst."],
+    caption: "Jedes Projekt beginnt bei null.",
+    tags: ["Websites", "Logos", "Print", "3D"],
+    reel: "Ausprobieren",
+    scroll: "Nach unten scrollen",
+    works: ["Website nach Maß", "Logo", "Visuelle Identität", "Print", "Bearbeitungsprogramm", "Bewegung und 3D", "Ihr Name aus Punkten", "Apps und Präsentationen"],
+    words: {
+      brand: "Ihre Firma",
+      menu: ["Über uns", "Angebot", "Kontakt"],
+      since: "seit 2025",
+      write: "Schreiben Sie uns",
+      person: "Vorname Nachname",
+      mail: "info@ihrefirma.de",
+      headline: "jeden Morgen frisch",
+      save: "Speichern",
+      saved: "Gespeichert",
+      fields: ["Überschrift", "Foto", "Preis"],
+      points: "Punkte",
+      app: "App",
+      deck: "Präsentation",
+    },
   },
   contact: {
     head: "Kontakt",

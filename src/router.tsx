@@ -26,18 +26,25 @@ function pageFromPath(path: string): PageId {
   return PAGES.find((p) => p !== "home" && PATHS[p] === clean) ?? "home";
 }
 
-const RouteContext = createContext<{ page: PageId; go: (p: PageId) => void } | null>(null);
+const RouteContext = createContext<{ page: PageId; go: (p: PageId, hash?: string) => void } | null>(null);
 
 export function RouterProvider({ children }: { children: ReactNode }) {
   const [page, setPage] = useState<PageId>(() => pageFromPath(window.location.pathname));
 
-  const go = useCallback((p: PageId) => {
+  /** Opens a page at its top, or at the section `hash` names once the page has drawn. */
+  const go = useCallback((p: PageId, hash = "") => {
     const url = new URL(window.location.href);
     url.pathname = PATHS[p];
-    url.hash = "";
+    url.hash = hash;
     window.history.pushState(null, "", url);
     setPage(p);
     window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+    if (hash)
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() =>
+          document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: "instant" as ScrollBehavior }),
+        ),
+      );
   }, []);
 
   useEffect(() => {
@@ -55,8 +62,11 @@ export function RouterProvider({ children }: { children: ReactNode }) {
       const next = pageFromPath(url.pathname);
       if (PATHS[next] !== (url.pathname.endsWith("/") ? url.pathname : `${url.pathname}/`)) return;
       e.preventDefault();
-      go(next);
+      go(next, url.hash);
     };
+    // An address opened straight at a section: the page draws after the lock, so go there then.
+    const first = window.location.hash.slice(1);
+    if (first) setTimeout(() => document.getElementById(first)?.scrollIntoView(), 300);
     window.addEventListener("popstate", onPop);
     document.addEventListener("click", onClick);
     return () => {

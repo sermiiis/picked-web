@@ -23,6 +23,7 @@ import { CONTACT, LANGS, LANG_LABEL, useLang, type Lang, type PageId } from "./i
 import { PATHS, useRoute } from "./router";
 import { DEFAULT_STYLE, INK, motion, SWATCHES } from "./scene/motion";
 import { Logo } from "./Logo";
+import { Ribbon } from "./ribbon/Ribbon";
 
 // The 3D scene is the heaviest part of the page: load it after the text.
 const ParticleScene = lazy(() =>
@@ -243,9 +244,17 @@ function LanguageSwitch() {
   );
 }
 
-function WriteToUs({ size = "lg" }: { size?: "md" | "lg" }) {
+function WriteToUs({ size = "lg", variant = "primary" }: { size?: "sm" | "md" | "lg"; variant?: "primary" | "secondary" }) {
   const { t } = useLang();
-  return <Button label={t.cta} variant="primary" size={size} href={`mailto:${CONTACT.email}`} />;
+  return (
+    <Button
+      label={t.cta}
+      variant={variant}
+      size={size}
+      href={`mailto:${CONTACT.email}`}
+      icon={<span className="dot" aria-hidden="true" />}
+    />
+  );
 }
 
 function Nav() {
@@ -277,13 +286,15 @@ function Nav() {
           label={t.navLabel}
           heading={<TopNavHeading headingHref="/" logoLabel="Picked Studio" logo={<Logo />} />}
           endContent={
-            <HStack gap={3} vAlign="center">
+            <HStack gap={2} vAlign="center">
               <VStack className="nav__wide">
-                <WriteToUs size="md" />
+                <WriteToUs size="sm" variant="secondary" />
               </VStack>
               <Button
                 label={open ? t.close : t.menu}
                 variant="secondary"
+                size="sm"
+                endContent={<span className={open ? "burger burger--x" : "burger"} aria-hidden="true" />}
                 onClick={() => setOpen((v) => !v)}
                 aria-expanded={open}
                 aria-controls="menu"
@@ -344,33 +355,25 @@ function Nav() {
 
 /* Home */
 
-/** The intro: the points build the logo across the screen, one line and one action under it. */
+/** The intro: the headline lines pass each other while a ribbon of live pieces sweeps
+ *  round the viewer, then six of them land in a grid; each one opens its page. */
 function Hero() {
   const { t } = useLang();
+  const r = t.ribbon;
+  const where = [PATHS.services, PATHS.services, PATHS.services, PATHS.services, `${PATHS.services}#editor`, PATHS.about, PATHS.try, PATHS.contact];
   return (
-    <VStack
-      as="section"
-      id="top"
-      className="stop stop--intro"
-      vAlign="end"
-      hAlign="center"
-      paddingBlock={10}
-      data-shape="wordmark@c"
-      data-layout="center"
-    >
-      <VStack className="intro__text" gap={4} hAlign="center">
-        <Heading level={1} type="display-2" textWrap="balance">
-          {t.hero.head}
-        </Heading>
-        <Text type="large" color="secondary" as="p" display="block" textWrap="pretty">
-          {t.hero.line}
-        </Text>
-        <HStack gap={3} vAlign="center" hAlign="center" wrap="wrap">
-          <WriteToUs />
-          <Button label={t.hero.secondary} variant="ghost" size="lg" href={PATHS.services} />
-        </HStack>
-      </VStack>
-    </VStack>
+    <Ribbon
+      label={`Picked Studio: ${t.hero.head}`}
+      lines={r.lines}
+      caption={r.caption}
+      blurb={t.hero.line}
+      tags={r.tags}
+      hint={{ label: t.hero.secondary, href: PATHS.services }}
+      reel={{ label: r.reel, href: PATHS.try }}
+      works={r.works.map((title, i) => ({ title, href: where[i] }))}
+      words={r.words}
+      scroll={r.scroll}
+    />
   );
 }
 
@@ -810,11 +813,14 @@ export function App() {
   const View = PAGE_VIEW[page];
   return (
     <>
-      <Suspense fallback={null}>
-        <ParticleScene />
-      </Suspense>
+      {/* The points live on the try-it page only; every other page is plain black. */}
+      {page === "try" && (
+        <Suspense fallback={null}>
+          <ParticleScene />
+        </Suspense>
+      )}
       <Nav />
-      <main key={page}>
+      <main key={page} className={page === "home" ? "main main--home" : "main"}>
         <View />
       </main>
       <Footer />

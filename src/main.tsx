@@ -1,6 +1,5 @@
 import "@astryxdesign/core/reset.css";
 import "@astryxdesign/core/astryx.css";
-import "./fonts.css";
 import "./site.css";
 import { StrictMode, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
