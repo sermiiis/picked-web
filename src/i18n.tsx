@@ -25,6 +25,8 @@ export const CONTACT = {
   address: "Vondřichova 1551, Mladá Boleslav III, 293\u00a001 Mladá Boleslav",
   /** The founder's photo, e.g. "/foto.jpg" in public/. Empty: the about page shows none. */
   photo: "",
+  /** The Formspark form that passes messages on to `email`. Empty: "Write to us" opens the mail app instead. */
+  formId: "4CrEnklbk",
 };
 
 type Item = { name: string; text: string };
@@ -108,6 +110,11 @@ export type Copy = {
     meet: string;
     meetValue: string;
     register: string;
+    form: Record<
+      | "email" | "name" | "message" | "placeholder" | "send" | "note"
+      | "emailError" | "messageError" | "sent" | "sentLine" | "failed",
+      string
+    >;
   };
   privacy: { head: string; line: string; list: Item[] };
   missing: { head: string; line: string; back: string };
@@ -331,7 +338,7 @@ const cs: Copy = {
   },
   closing: {
     head: "Máte nápad? Pojďme ho probrat.",
-    line: "Stačí pár vět o firmě e-mailem. Ozveme se s návrhem dalšího postupu.",
+    line: "Stačí pár vět o firmě. Ozveme se s návrhem dalšího postupu.",
   },
   ribbon: {
     lines: ["Weby, které si", "lidé zapamatují."],
@@ -358,7 +365,7 @@ const cs: Copy = {
   },
   contact: {
     head: "Kontakt",
-    line: "Pro kontakt použijte e-mail nebo telefon. Svou představu nám ideálně pošlete e-mailem: pár vět o firmě a o tom, co potřebujete.",
+    line: "Napište nám pár vět o firmě a o tom, co potřebujete. Ozveme se vám a domluvíme další postup.",
     email: "E-mail",
     phone: "Telefon",
     ico: "IČO",
@@ -367,6 +374,19 @@ const cs: Copy = {
     meet: "Osobní schůzka",
     meetValue: "Po domluvě, třeba v kavárně nebo u vás ve firmě",
     register: "Fyzická osoba zapsaná v živnostenském rejstříku.",
+    form: {
+      email: "Váš e-mail",
+      name: "Jméno nebo firma",
+      message: "Zpráva",
+      placeholder: "Co vaše firma dělá a co potřebujete",
+      send: "Odeslat zprávu",
+      note: "Odpovíme vám na tento e-mail. Jak s údaji zacházíme:",
+      emailError: "Zadejte prosím platný e-mail, ať vám můžeme odpovědět.",
+      messageError: "Napište nám prosím pár slov.",
+      sent: "Děkujeme, zpráva je odeslaná.",
+      sentLine: "Odpovíme vám na",
+      failed: "Zprávu se nepodařilo odeslat. Zkuste to prosím znovu, nebo nám napište na",
+    },
   },
   privacy: {
     head: "Ochrana osobních údajů",
@@ -386,7 +406,7 @@ const cs: Copy = {
       },
       {
         name: "Kdo další k nim má přístup",
-        text: "E-maily nám provozuje Web4U, příchozí poštu filtruje služba MailChannels (Kanada). Web běží na GitHub Pages (GitHub, USA), který kvůli bezpečnosti zaznamenává IP adresy návštěvníků, na čemž máme oprávněný zájem. GitHub je zapojený do rámce EU–USA pro ochranu údajů (Data Privacy Framework), který Evropská komise uznala za dostatečnou ochranu. Údaje neprodáváme a nepoužíváme k rozesílání reklamy.",
+        text: "Zprávy z formuláře nám předává služba Formspark (Trampoline Software SRL, Belgie). Ukládá je v EU spolu s IP adresou a údaji o prohlížeči, aby odfiltrovala spam. E-maily nám provozuje Web4U, příchozí poštu filtruje služba MailChannels (Kanada). Web běží na GitHub Pages (GitHub, USA), který kvůli bezpečnosti zaznamenává IP adresy návštěvníků, na čemž máme oprávněný zájem. GitHub je zapojený do rámce EU–USA pro ochranu údajů (Data Privacy Framework), který Evropská komise uznala za dostatečnou ochranu. Údaje neprodáváme a nepoužíváme k rozesílání reklamy.",
       },
       {
         name: "Cookies a měření",
@@ -619,7 +639,7 @@ const en: Copy = {
   },
   closing: {
     head: "Got an idea? Let's talk it through.",
-    line: "A few sentences about the business by email are enough. We reply with the next steps.",
+    line: "A few sentences about the business are enough. We reply with the next steps.",
   },
   ribbon: {
     lines: ["Websites people", "remember."],
@@ -646,7 +666,7 @@ const en: Copy = {
   },
   contact: {
     head: "Contact",
-    line: "Reach us by email or phone. Ideally, email us your idea: a few sentences about the business and what you need.",
+    line: "Write us a few sentences about the business and what you need. We will reply by email and agree on the next steps.",
     email: "Email",
     phone: "Phone",
     ico: "Company ID",
@@ -655,6 +675,19 @@ const en: Copy = {
     meet: "Meeting in person",
     meetValue: "By arrangement, in a café or at your company",
     register: "Sole trader, entered in the Czech trade register.",
+    form: {
+      email: "Your email",
+      name: "Name or company",
+      message: "Message",
+      placeholder: "What your business does and what you need",
+      send: "Send message",
+      note: "We will reply to this email address. How we handle your data:",
+      emailError: "Please enter a valid email address so we can reply.",
+      messageError: "Please write us a few words.",
+      sent: "Thank you, your message has been sent.",
+      sentLine: "We will reply to",
+      failed: "The message could not be sent. Please try again, or write to",
+    },
   },
   privacy: {
     head: "Privacy",
@@ -674,7 +707,7 @@ const en: Copy = {
       },
       {
         name: "Who else has access",
-        text: "Our email is run by Web4U, and incoming mail is filtered by MailChannels (Canada). The website runs on GitHub Pages (GitHub, USA), which logs visitors' IP addresses for security, which is our legitimate interest. GitHub takes part in the EU-U.S. Data Privacy Framework, which the European Commission has recognised as adequate protection. We do not sell data or use it for mailings.",
+        text: "Messages from the form are passed on to us by Formspark (Trampoline Software SRL, Belgium). It stores them in the EU together with the IP address and browser details, to filter out spam. Our email is run by Web4U, and incoming mail is filtered by MailChannels (Canada). The website runs on GitHub Pages (GitHub, USA), which logs visitors' IP addresses for security, which is our legitimate interest. GitHub takes part in the EU-U.S. Data Privacy Framework, which the European Commission has recognised as adequate protection. We do not sell data or use it for mailings.",
       },
       {
         name: "Cookies and analytics",
@@ -907,7 +940,7 @@ const de: Copy = {
   },
   closing: {
     head: "Eine Idee? Sprechen wir darüber.",
-    line: "Ein paar Sätze über die Firma per E-Mail reichen. Wir antworten mit den nächsten Schritten.",
+    line: "Ein paar Sätze über die Firma reichen. Wir antworten mit den nächsten Schritten.",
   },
   ribbon: {
     lines: ["Websites, die man", "nicht vergisst."],
@@ -934,7 +967,7 @@ const de: Copy = {
   },
   contact: {
     head: "Kontakt",
-    line: "Erreichen Sie uns per E-Mail oder Telefon. Am besten schicken Sie uns Ihre Vorstellung per E-Mail: ein paar Sätze über die Firma und was Sie brauchen.",
+    line: "Schreiben Sie uns ein paar Sätze über die Firma und was Sie brauchen. Wir antworten per E-Mail und besprechen die nächsten Schritte.",
     email: "E-Mail",
     phone: "Telefon",
     ico: "Firmen-ID",
@@ -943,6 +976,19 @@ const de: Copy = {
     meet: "Persönliches Treffen",
     meetValue: "Nach Absprache, im Café oder bei Ihnen in der Firma",
     register: "Einzelunternehmer, eingetragen im tschechischen Gewerberegister.",
+    form: {
+      email: "Ihre E-Mail",
+      name: "Name oder Firma",
+      message: "Nachricht",
+      placeholder: "Was Ihre Firma macht und was Sie brauchen",
+      send: "Nachricht senden",
+      note: "Wir antworten an diese E-Mail-Adresse. So gehen wir mit Ihren Daten um:",
+      emailError: "Bitte geben Sie eine gültige E-Mail-Adresse ein, damit wir antworten können.",
+      messageError: "Bitte schreiben Sie uns ein paar Worte.",
+      sent: "Danke, Ihre Nachricht ist gesendet.",
+      sentLine: "Wir antworten an",
+      failed: "Die Nachricht konnte nicht gesendet werden. Bitte versuchen Sie es erneut oder schreiben Sie an",
+    },
   },
   privacy: {
     head: "Datenschutz",
@@ -962,7 +1008,7 @@ const de: Copy = {
       },
       {
         name: "Wer sonst Zugriff hat",
-        text: "Unsere E-Mails betreibt Web4U, eingehende Post filtert MailChannels (Kanada). Die Website läuft auf GitHub Pages (GitHub, USA), das aus Sicherheitsgründen die IP-Adressen der Besucher protokolliert, woran wir ein berechtigtes Interesse haben. GitHub nimmt am EU-U.S. Data Privacy Framework teil, das die Europäische Kommission als angemessenen Schutz anerkannt hat. Wir verkaufen keine Daten und verschicken damit keine Werbung.",
+        text: "Nachrichten aus dem Formular leitet Formspark (Trampoline Software SRL, Belgien) an uns weiter. Der Dienst speichert sie in der EU zusammen mit der IP-Adresse und Browserdaten, um Spam herauszufiltern. Unsere E-Mails betreibt Web4U, eingehende Post filtert MailChannels (Kanada). Die Website läuft auf GitHub Pages (GitHub, USA), das aus Sicherheitsgründen die IP-Adressen der Besucher protokolliert, woran wir ein berechtigtes Interesse haben. GitHub nimmt am EU-U.S. Data Privacy Framework teil, das die Europäische Kommission als angemessenen Schutz anerkannt hat. Wir verkaufen keine Daten und verschicken damit keine Werbung.",
       },
       {
         name: "Cookies und Statistik",

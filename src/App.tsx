@@ -21,6 +21,7 @@ import { PATHS, useRoute } from "./router";
 import { DEFAULT_STYLE, INK, motion, SWATCHES } from "./scene/motion";
 import { Logo } from "./Logo";
 import { Ribbon } from "./ribbon/Ribbon";
+import { ContactForm } from "./ContactForm";
 
 // The 3D scene is the heaviest part of the page: load it after the text.
 const ParticleScene = lazy(() =>
@@ -241,7 +242,7 @@ function WriteToUs({ size = "lg", variant = "primary" }: { size?: "sm" | "md" | 
       label={t.cta}
       variant={variant}
       size={size}
-      href={`mailto:${CONTACT.email}`}
+      href={CONTACT.formId ? PATHS.contact : `mailto:${CONTACT.email}`}
       icon={<span className="dot" aria-hidden="true" />}
     />
   );
@@ -722,6 +723,7 @@ function Contact() {
   return (
     <Stop id="top" shape="at" wide>
       <Intro head={t.contact.head} line={t.contact.line} level={1} />
+      {CONTACT.formId && <ContactForm />}
       <VStack gap={4}>
         {rows.map(([label, value]) => (
           <VStack key={label} gap={1}>
@@ -735,9 +737,11 @@ function Contact() {
           {t.contact.register}
         </Text>
       </VStack>
-      <HStack>
-        <WriteToUs />
-      </HStack>
+      {!CONTACT.formId && (
+        <HStack>
+          <WriteToUs />
+        </HStack>
+      )}
     </Stop>
   );
 }

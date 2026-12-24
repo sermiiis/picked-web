@@ -610,6 +610,20 @@ li:hover .index__name {
   color: var(--site-ink-2);
 }
 
+/* The contact form: a comfortable line length; the confirmation takes the focus without a ring. */
+.form {
+  width: 100%;
+  max-width: 36rem;
+}
+.form__link {
+  color: var(--site-ink);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.form__done:focus {
+  outline: none;
+}
+
 /* Legal: small headings on the privacy page, and the quiet link in the footer. */
 main .legal__head {
   font-size: 1.25rem;

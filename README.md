@@ -31,6 +31,8 @@ Jazyk se volí přepínačem, uloží se a jde i přes adresu: `?lang=cs`, `?lan
 | --- | --- |
 | Fotka na O nás | uložit do `public/` (třeba `foto.jpg`) a v `src/i18n.tsx` nastavit `CONTACT.photo: "/foto.jpg"`. Dokud je prázdné, stránka fotku neukazuje. |
 
+Kontaktní formulář (`src/ContactForm.tsx`) posílá zprávy přes Formspark na info@picked.cz. ID formuláře je `CONTACT.formId`; když je prázdné, „Napište nám“ otevře poštovní program.
+
 Jméno, IČO, sídlo, e-mail a telefon jsou v `src/i18n.tsx`, objekt `CONTACT`. Jméno, IČO a sídlo jsou i v textu `privacy` ve všech třech jazycích.
 
 Ceny se mění v `src/i18n.tsx`, `pricing.list`; jsou zmíněné i v `pageText` a `index.text`.
