@@ -226,8 +226,8 @@ const cs: Copy = {
     head: "Jak spolupráce probíhá",
     list: [
       {
-        name: "E-mail",
-        text: "Pošlete nám e-mailem svou představu: co firma dělá, pro koho, na co se máme zaměřit a třeba i weby, které se vám líbí.",
+        name: "Zpráva",
+        text: "Napište nám přes formulář svou představu: co firma dělá, pro koho, na co se máme zaměřit a třeba i weby, které se vám líbí.",
       },
       {
         name: "Návrh a nabídka",
@@ -527,8 +527,8 @@ const en: Copy = {
     head: "How we work together",
     list: [
       {
-        name: "Email",
-        text: "Email us your idea: what the business does, for whom, what we should focus on, and perhaps sites you like.",
+        name: "Message",
+        text: "Tell us your idea through the form: what the business does, for whom, what we should focus on, and perhaps sites you like.",
       },
       {
         name: "Design and quote",
@@ -828,8 +828,8 @@ const de: Copy = {
     head: "So läuft die Zusammenarbeit",
     list: [
       {
-        name: "E-Mail",
-        text: "Sie schicken uns Ihre Vorstellung per E-Mail: was die Firma macht, für wen, worauf wir uns konzentrieren sollen und gern auch Websites, die Ihnen gefallen.",
+        name: "Nachricht",
+        text: "Sie schicken uns Ihre Vorstellung über das Formular: was die Firma macht, für wen, worauf wir uns konzentrieren sollen und gern auch Websites, die Ihnen gefallen.",
       },
       {
         name: "Entwurf und Angebot",
