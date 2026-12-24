@@ -209,7 +209,7 @@ const cs: Copy = {
       },
     ],
     extra: "Reklamní materiály, správa webu a další věci na domluvě.",
-    note: "Ceny jsou individuální a mohou se změnit.",
+    note: "Nejsme plátci DPH, k cenám se žádná daň nepřipočítává. Nabídka je určená podnikatelům a firmám. Konečnou cenu najdete v nabídce, kterou vám pošleme.",
   },
   process: {
     head: "Jak spolupráce probíhá",
@@ -375,7 +375,7 @@ const cs: Copy = {
       },
       {
         name: "Jaké údaje a proč",
-        text: "Když nám napíšete nebo zavoláte, máme vaše jméno, kontakt a to, co nám sdělíte. Potřebujeme je, abychom vám odpověděli, připravili nabídku a splnili zakázku. Fakturační údaje zpracováváme, protože nám to ukládá zákon.",
+        text: "Když nám napíšete nebo zavoláte, máme vaše jméno, kontakt a to, co nám sdělíte. Potřebujeme je, abychom vám odpověděli, připravili nabídku a splnili zakázku. Právním důvodem je jednání o smlouvě a její plnění, u zaměstnanců firem náš oprávněný zájem s firmou komunikovat. Fakturační údaje zpracováváme, protože nám to ukládá zákon. Údaje nám dáváte dobrovolně, bez kontaktu vám ale nemůžeme odpovědět. Nerozhodujeme o vás automaticky.",
       },
       {
         name: "Jak dlouho je máme",
@@ -383,7 +383,7 @@ const cs: Copy = {
       },
       {
         name: "Kdo další k nim má přístup",
-        text: "E-maily nám provozuje Web4U. Web běží na GitHub Pages (GitHub, USA), který kvůli bezpečnosti zaznamenává IP adresy návštěvníků. Údaje neprodáváme a nepoužíváme k rozesílání reklamy.",
+        text: "E-maily nám provozuje Web4U, příchozí poštu filtruje služba MailChannels (Kanada). Web běží na GitHub Pages (GitHub, USA), který kvůli bezpečnosti zaznamenává IP adresy návštěvníků, na čemž máme oprávněný zájem. GitHub je zapojený do rámce EU–USA pro ochranu údajů (Data Privacy Framework), který Evropská komise uznala za dostatečnou ochranu. Údaje neprodáváme a nepoužíváme k rozesílání reklamy.",
       },
       {
         name: "Cookies a měření",
@@ -496,7 +496,7 @@ const en: Copy = {
       },
     ],
     extra: "Promotional material, site care and more by agreement.",
-    note: "Prices are individual and may change.",
+    note: "We are not registered for VAT, so no tax is added to the prices. The offer is for businesses and sole traders. The final price is in the quote we send you.",
   },
   process: {
     head: "How we work together",
@@ -662,7 +662,7 @@ const en: Copy = {
       },
       {
         name: "What data and why",
-        text: "When you write or call, we have your name, your contact and what you tell us. We need it to reply, prepare a quote and do the work. We process billing details because the law requires it.",
+        text: "When you write or call, we have your name, your contact and what you tell us. We need it to reply, prepare a quote and do the work. The legal basis is negotiating and performing a contract, and for employees of companies our legitimate interest in communicating with the company. We process billing details because the law requires it. Giving us your data is voluntary, but without a contact we cannot reply. We make no automated decisions about you.",
       },
       {
         name: "How long we keep it",
@@ -670,7 +670,7 @@ const en: Copy = {
       },
       {
         name: "Who else has access",
-        text: "Our email is run by Web4U. The website runs on GitHub Pages (GitHub, USA), which logs visitors' IP addresses for security. We do not sell data or use it for mailings.",
+        text: "Our email is run by Web4U, and incoming mail is filtered by MailChannels (Canada). The website runs on GitHub Pages (GitHub, USA), which logs visitors' IP addresses for security, which is our legitimate interest. GitHub takes part in the EU-U.S. Data Privacy Framework, which the European Commission has recognised as adequate protection. We do not sell data or use it for mailings.",
       },
       {
         name: "Cookies and analytics",
@@ -783,7 +783,7 @@ const de: Copy = {
       },
     ],
     extra: "Werbematerial, Website-Pflege und mehr nach Absprache.",
-    note: "Die Preise sind individuell und können sich ändern.",
+    note: "Wir sind nicht mehrwertsteuerpflichtig, zu den Preisen kommt keine Steuer hinzu. Das Angebot richtet sich an Unternehmer und Firmen. Den Endpreis finden Sie im Angebot, das wir Ihnen senden.",
   },
   process: {
     head: "So läuft die Zusammenarbeit",
@@ -949,7 +949,7 @@ const de: Copy = {
       },
       {
         name: "Welche Daten und warum",
-        text: "Wenn Sie schreiben oder anrufen, haben wir Ihren Namen, Ihren Kontakt und das, was Sie uns mitteilen. Wir brauchen es, um zu antworten, ein Angebot zu erstellen und den Auftrag zu erfüllen. Rechnungsdaten verarbeiten wir, weil das Gesetz es verlangt.",
+        text: "Wenn Sie schreiben oder anrufen, haben wir Ihren Namen, Ihren Kontakt und das, was Sie uns mitteilen. Wir brauchen es, um zu antworten, ein Angebot zu erstellen und den Auftrag zu erfüllen. Rechtsgrundlage sind die Anbahnung und Erfüllung eines Vertrags, bei Mitarbeitern von Firmen unser berechtigtes Interesse an der Kommunikation mit der Firma. Rechnungsdaten verarbeiten wir, weil das Gesetz es verlangt. Die Angabe ist freiwillig, ohne Kontakt können wir aber nicht antworten. Wir treffen keine automatisierten Entscheidungen über Sie.",
       },
       {
         name: "Wie lange wir sie behalten",
@@ -957,7 +957,7 @@ const de: Copy = {
       },
       {
         name: "Wer sonst Zugriff hat",
-        text: "Unsere E-Mails betreibt Web4U. Die Website läuft auf GitHub Pages (GitHub, USA), das aus Sicherheitsgründen die IP-Adressen der Besucher protokolliert. Wir verkaufen keine Daten und verschicken damit keine Werbung.",
+        text: "Unsere E-Mails betreibt Web4U, eingehende Post filtert MailChannels (Kanada). Die Website läuft auf GitHub Pages (GitHub, USA), das aus Sicherheitsgründen die IP-Adressen der Besucher protokolliert, woran wir ein berechtigtes Interesse haben. GitHub nimmt am EU-U.S. Data Privacy Framework teil, das die Europäische Kommission als angemessenen Schutz anerkannt hat. Wir verkaufen keine Daten und verschicken damit keine Werbung.",
       },
       {
         name: "Cookies und Statistik",
