@@ -376,9 +376,12 @@ html[data-layout="center"] body::before {
 }
 
 /* The one reveal: only hidden once the script has started it. */
-.js-reveal [data-reveal] {
+.js-reveal [data-reveal]:not(.is-in) {
   opacity: 0;
   transform: translateY(1.5rem);
+}
+.js-reveal [data-reveal] {
+  transition: opacity 0.7s ease-out, transform 0.7s ease-out;
 }
 
 .gate {
@@ -415,7 +418,7 @@ html[data-layout="center"] body::before {
   html {
     scroll-behavior: auto;
   }
-  .js-reveal [data-reveal] {
+  .js-reveal [data-reveal]:not(.is-in) {
     opacity: 1;
     transform: none;
   }

@@ -1,6 +1,4 @@
 import { lazy, Suspense, useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { VStack } from "@astryxdesign/core/VStack";
 import { HStack } from "@astryxdesign/core/HStack";
 import { Heading } from "@astryxdesign/core/Heading";
@@ -29,7 +27,6 @@ const ParticleScene = lazy(() =>
   import("./scene/ParticleScene").then((m) => ({ default: m.ParticleScene })),
 );
 
-gsap.registerPlugin(ScrollTrigger);
 
 const NAV_PAGES: PageId[] = ["services", "try", "about", "faq", "contact"];
 /** The pages the home page points on to; each topic lives on its own page only. */
@@ -110,23 +107,28 @@ function useSections(page: PageId) {
 
     // One reveal per page: each section fades up once as it enters.
     // Content is visible by default; it is only hidden once this script runs.
-    let reveal: ScrollTrigger[] = [];
+    // The browser itself does the watching and the fade, so a slow device or a search engine
+    // that barely draws frames still ends up with readable text.
+    let reveal: IntersectionObserver | undefined;
     if (!motion.reduced) {
       document.documentElement.classList.add("js-reveal");
-      reveal = ScrollTrigger.batch("main [data-reveal]", {
-        start: "top 85%",
-        once: true,
-        onEnter: (els) =>
-          gsap.to(els, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out", stagger: 0.08 }),
-      });
-      ScrollTrigger.refresh();
+      reveal = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((e) => {
+            if (!e.isIntersecting) return;
+            e.target.classList.add("is-in");
+            reveal?.unobserve(e.target);
+          }),
+        { rootMargin: "0px 0px -12% 0px" },
+      );
+      document.querySelectorAll("main [data-reveal]").forEach((el) => reveal?.observe(el));
     }
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", later);
       window.removeEventListener("resize", later);
       watch.disconnect();
-      reveal.forEach((t) => t.kill());
+      reveal?.disconnect();
     };
   }, [page]);
 }
