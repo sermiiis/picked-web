@@ -18,6 +18,7 @@ import {
 import { TopNav, TopNavHeading } from "@astryxdesign/core/TopNav";
 import { CONTACT, LANGS, LANG_LABEL, useLang, type Lang, type PageId } from "./i18n";
 import { PATHS, useRoute } from "./router";
+import { count } from "./analytics";
 import { DEFAULT_STYLE, INK, motion, SWATCHES } from "./scene/motion";
 import { Logo } from "./Logo";
 import { Ribbon } from "./ribbon/Ribbon";
@@ -705,13 +706,17 @@ function Contact() {
   const rows: [string, ReactNode][] = [
     [
       t.contact.email,
-      <a className="contact__mail" href={`mailto:${CONTACT.email}`}>
+      <a className="contact__mail" href={`mailto:${CONTACT.email}`} onClick={() => count("Klik na e-mail")}>
         <Text type="large">{CONTACT.email}</Text>
       </a>,
     ],
     [
       t.contact.phone,
-      <a className="contact__mail" href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}>
+      <a
+        className="contact__mail"
+        href={`tel:${CONTACT.phone.replace(/\s/g, "")}`}
+        onClick={() => count("Klik na telefon")}
+      >
         <Text type="large">{CONTACT.phone}</Text>
       </a>,
     ],
@@ -790,7 +795,7 @@ function Footer() {
       <Grid className="footer__top" columns={{ minWidth: 260, max: 2, repeat: "fit" }} gap={6}>
         <VStack gap={3}>
           <Logo size="lg" />
-          <a className="footer__mail" href={`mailto:${CONTACT.email}`}>
+          <a className="footer__mail" href={`mailto:${CONTACT.email}`} onClick={() => count("Klik na e-mail")}>
             {CONTACT.email}
           </a>
         </VStack>

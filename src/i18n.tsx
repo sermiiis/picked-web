@@ -27,6 +27,8 @@ export const CONTACT = {
   photo: "",
   /** The Formspark form that passes messages on to `email`. Empty: "Write to us" opens the mail app instead. */
   formId: "4CrEnklbk",
+  /** The site's id in Umami, which counts visits. Empty: nothing is counted. */
+  analyticsId: "d35d6e99-6f18-41b0-b719-f85d271f9b77",
 };
 
 type Item = { name: string; text: string };
@@ -410,7 +412,7 @@ const cs: Copy = {
       },
       {
         name: "Cookies a měření",
-        text: "Web nepoužívá cookies ani měření návštěvnosti. Ve vašem prohlížeči si pamatuje jen zvolený jazyk. Co napíšete na stránce Vyzkoušejte, zůstane u vás a nikam se neposílá.",
+        text: "Web nepoužívá cookies. Ve vašem prohlížeči si pamatuje jen zvolený jazyk. Návštěvnost počítá služba Umami (Umami Software, Inc., USA): které stránky se otevřely, odkud návštěva přišla, přibližné místo, typ zařízení, prohlížeč a jazyk a jestli někdo klikl na kontakt nebo odeslal formulář, ne však co v něm napsal. IP adresu použije jen k výpočtu a do statistiky ji neukládá. Statistiku máme uloženou v EU nejdéle 6 měsíců. Měříme z oprávněného zájmu vědět, jak web funguje. Když nechcete být započítaní, otevřete picked.cz/#nepocitat a váš prohlížeč si to zapamatuje. Co napíšete na stránce Vyzkoušejte, zůstane u vás a nikam se neposílá.",
       },
       {
         name: "Vaše práva",
@@ -711,7 +713,7 @@ const en: Copy = {
       },
       {
         name: "Cookies and analytics",
-        text: "The site uses no cookies and no analytics. Your browser only remembers the language you chose. What you type on the Try it page stays with you and is not sent anywhere.",
+        text: "The site uses no cookies. Your browser only remembers the language you chose. Visits are counted by Umami (Umami Software, Inc., USA): which pages were opened, where the visit came from, the approximate location, the type of device, the browser and language, and whether someone clicked a contact or sent the form, but not what they wrote in it. It uses the IP address only for the calculation and does not store it in the statistics. The statistics are stored in the EU for up to 6 months. The legal basis is our legitimate interest in knowing how the site works. If you do not want to be counted, open picked.cz/#nepocitat and your browser will remember it. What you type on the Try it page stays with you and is not sent anywhere.",
       },
       {
         name: "Your rights",
@@ -1012,7 +1014,7 @@ const de: Copy = {
       },
       {
         name: "Cookies und Statistik",
-        text: "Die Website nutzt weder Cookies noch Besucherstatistik. Ihr Browser merkt sich nur die gewählte Sprache. Was Sie auf der Seite Ausprobieren schreiben, bleibt bei Ihnen und wird nirgendwohin gesendet.",
+        text: "Die Website nutzt keine Cookies. Ihr Browser merkt sich nur die gewählte Sprache. Besuche zählt der Dienst Umami (Umami Software, Inc., USA): welche Seiten geöffnet wurden, woher der Besuch kam, den ungefähren Ort, Gerätetyp, Browser und Sprache und ob jemand einen Kontakt angeklickt oder das Formular gesendet hat, nicht aber, was darin steht. Die IP-Adresse dient nur der Berechnung und wird nicht in der Statistik gespeichert. Die Statistik liegt höchstens 6 Monate in der EU. Rechtsgrundlage ist unser berechtigtes Interesse zu wissen, wie die Website funktioniert. Wenn Sie nicht gezählt werden möchten, öffnen Sie picked.cz/#nepocitat, und Ihr Browser merkt es sich. Was Sie auf der Seite Ausprobieren schreiben, bleibt bei Ihnen und wird nirgendwohin gesendet.",
       },
       {
         name: "Ihre Rechte",

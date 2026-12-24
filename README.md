@@ -31,6 +31,8 @@ Jazyk se volí přepínačem, uloží se a jde i přes adresu: `?lang=cs`, `?lan
 | --- | --- |
 | Fotka na O nás | uložit do `public/` (třeba `foto.jpg`) a v `src/i18n.tsx` nastavit `CONTACT.photo: "/foto.jpg"`. Dokud je prázdné, stránka fotku neukazuje. |
 
+Návštěvnost počítá Umami (`src/analytics.ts`, cloud.umami.is, bez cookies, data v EU). ID webu je `CONTACT.analyticsId`; když je prázdné, nepočítá se nic. Vlastní prohlížeč vyřadíte adresou picked.cz/#nepocitat, zpět ho zařadí /#pocitat.
+
 Kontaktní formulář (`src/ContactForm.tsx`) posílá zprávy přes Formspark na info@picked.cz. ID formuláře je `CONTACT.formId`; když je prázdné, „Napište nám“ otevře poštovní program.
 
 Jméno, IČO, sídlo, e-mail a telefon jsou v `src/i18n.tsx`, objekt `CONTACT`. Jméno, IČO a sídlo jsou i v textu `privacy` ve všech třech jazycích.

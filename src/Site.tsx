@@ -5,6 +5,9 @@ import deDE from "@astryxdesign/core/locales/de-DE.generated.js";
 import { LangProvider, useLang } from "./i18n";
 import { RouterProvider } from "./router";
 import { App } from "./App";
+import { startAnalytics } from "./analytics";
+
+startAnalytics();
 
 const LOCALE = { cs: "cs-CZ", en: "en", de: "de-DE" } as const;
 const MESSAGES = { "cs-CZ": csCZ, "de-DE": deDE };

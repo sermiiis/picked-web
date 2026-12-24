@@ -7,6 +7,7 @@ import { TextInput } from "@astryxdesign/core/TextInput";
 import { TextArea } from "@astryxdesign/core/TextArea";
 import { CONTACT, useLang } from "./i18n";
 import { PATHS } from "./router";
+import { count } from "./analytics";
 
 const LOOKS_LIKE_EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -54,6 +55,7 @@ export function ContactForm() {
     try {
       await send({ email: email.trim(), name: name.trim(), message: message.trim() });
       setState("sent");
+      count("Odeslaný formulář");
     } catch {
       setState("failed");
     }
