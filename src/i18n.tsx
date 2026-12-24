@@ -22,6 +22,7 @@ export const CONTACT = {
   phone: "+420\u00a0777\u00a0902\u00a0229",
   name: "Štěpán Pilař",
   ico: "30410762",
+  address: "Vondřichova 1551, Mladá Boleslav III, 293\u00a001 Mladá Boleslav",
   /** The founder's photo, e.g. "/foto.jpg" in public/. Empty: the about page shows none. */
   photo: "",
 };
@@ -103,6 +104,7 @@ export type Copy = {
     phone: string;
     ico: string;
     owner: string;
+    seat: string;
     meet: string;
     meetValue: string;
     register: string;
@@ -361,6 +363,7 @@ const cs: Copy = {
     phone: "Telefon",
     ico: "IČO",
     owner: "Podnikatel",
+    seat: "Sídlo (fakturační adresa)",
     meet: "Osobní schůzka",
     meetValue: "Po domluvě, třeba v kavárně nebo u vás ve firmě",
     register: "Fyzická osoba zapsaná v živnostenském rejstříku.",
@@ -371,7 +374,7 @@ const cs: Copy = {
     list: [
       {
         name: "Kdo údaje spravuje",
-        text: "Štěpán Pilař, IČO 30410762. Napsat můžete na info@picked.cz.",
+        text: "Štěpán Pilař, IČO 30410762, se sídlem Vondřichova 1551, Mladá Boleslav III, 293 01 Mladá Boleslav. Napsat můžete na info@picked.cz.",
       },
       {
         name: "Jaké údaje a proč",
@@ -648,6 +651,7 @@ const en: Copy = {
     phone: "Phone",
     ico: "Company ID",
     owner: "Business owner",
+    seat: "Registered office (billing address)",
     meet: "Meeting in person",
     meetValue: "By arrangement, in a café or at your company",
     register: "Sole trader, entered in the Czech trade register.",
@@ -658,7 +662,7 @@ const en: Copy = {
     list: [
       {
         name: "Who is responsible",
-        text: "Štěpán Pilař, company ID (IČO) 30410762. You can write to info@picked.cz.",
+        text: "Štěpán Pilař, company ID (IČO) 30410762, registered office Vondřichova 1551, Mladá Boleslav III, 293 01 Mladá Boleslav, Czechia. You can write to info@picked.cz.",
       },
       {
         name: "What data and why",
@@ -935,6 +939,7 @@ const de: Copy = {
     phone: "Telefon",
     ico: "Firmen-ID",
     owner: "Inhaber",
+    seat: "Sitz (Rechnungsadresse)",
     meet: "Persönliches Treffen",
     meetValue: "Nach Absprache, im Café oder bei Ihnen in der Firma",
     register: "Einzelunternehmer, eingetragen im tschechischen Gewerberegister.",
@@ -945,7 +950,7 @@ const de: Copy = {
     list: [
       {
         name: "Wer verantwortlich ist",
-        text: "Štěpán Pilař, Firmen-ID (IČO) 30410762. Sie erreichen uns unter info@picked.cz.",
+        text: "Štěpán Pilař, Firmen-ID (IČO) 30410762, Sitz Vondřichova 1551, Mladá Boleslav III, 293 01 Mladá Boleslav, Tschechien. Sie erreichen uns unter info@picked.cz.",
       },
       {
         name: "Welche Daten und warum",
