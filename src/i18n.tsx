@@ -16,25 +16,27 @@ export const LANG_LABEL: Record<Lang, string> = {
   de: "DE",
 };
 
-// Placeholders the owner still has to fill in. They are marked "vzor" in the
-// UI (see Placeholder in App.tsx) so nobody mistakes them for real details.
+/** The owner's details, as they stand in the trade register. */
 export const CONTACT = {
   email: "info@picked.cz",
   phone: "+420\u00a0777\u00a0902\u00a0229",
-  ico: "00000000",
-  name: "[Jméno / Name]",
+  name: "Štěpán Pilař",
+  ico: "30410762",
+  address: "Vondřichova 1551, Mladá Boleslav III, 293\u00a001 Mladá Boleslav",
+  /** The founder's photo, e.g. "/foto.jpg" in public/. Empty: the about page shows none. */
+  photo: "",
 };
 
 type Item = { name: string; text: string };
 type Price = { name: string; what: string; price: string };
 type QA = { q: string; a: string };
 
-export type PageId = "home" | "services" | "try" | "about" | "faq" | "contact";
+export type PageId = "home" | "services" | "try" | "about" | "faq" | "contact" | "privacy" | "missing";
 
 export type Copy = {
   htmlLang: string;
-  title: string;
-  description: string;
+  /** What a search result says under each page's title. */
+  pageText: Record<PageId, string>;
   pageTitle: Record<PageId, string>;
   nav: Record<PageId, string>;
   langLabel: string;
@@ -42,7 +44,6 @@ export type Copy = {
   menu: string;
   close: string;
   cta: string;
-  placeholder: string;
   hero: { head: string; line: string; secondary: string };
   services: { head: string; intro: string; list: Item[]; more: string };
   editor: { head: string; text: string; points: string[] };
@@ -59,7 +60,6 @@ export type Copy = {
     head: string;
     role: string;
     text: string;
-    photo: string;
     more: string;
     skillsHead: string;
     skills: Item[];
@@ -103,17 +103,27 @@ export type Copy = {
     email: string;
     phone: string;
     ico: string;
-    where: string;
-    whereValue: string;
+    owner: string;
+    seat: string;
+    register: string;
   };
+  privacy: { head: string; line: string; list: Item[] };
+  missing: { head: string; line: string; back: string };
   footer: { rights: string; top: string };
 };
 
 const cs: Copy = {
   htmlLang: "cs",
-  title: "Picked Studio: weby, loga a vizuální styl na zakázku",
-  description:
-    "Navrhujeme weby, loga a vizuální styl pro firmy v Česku i v zahraničí. Každý projekt na míru, bez šablon.",
+  pageText: {
+    home: "Weby, loga a vizuální styl na míru vaší firmě. Weby od 4 990 Kč, loga od 2 990 Kč.",
+    services: "Weby od 4 990 Kč, pokročilé weby s programem na úpravy od 7 990 Kč a loga od 2 990 Kč.",
+    try: "Napište název své firmy a poskládejte ho z bodů. Barva, písmo i pohyb podle vás.",
+    about: "Za Picked stojí Štěpán Pilař: weby, loga, reklamní materiály, pohyb a 3D.",
+    faq: "Úpravy webu, doména, termíny a platba: odpovědi na to, na co se firmy ptají nejčastěji.",
+    contact: "Napište na info@picked.cz nebo zavolejte. Stačí pár vět o firmě a o tom, co potřebujete.",
+    privacy: "Jak Picked Studio zachází s osobními údaji.",
+    missing: "Tahle stránka tu není.",
+  },
   pageTitle: {
     home: "Picked Studio: weby, loga a vizuální styl na zakázku",
     services: "Picked Studio: služby a ceník",
@@ -121,6 +131,8 @@ const cs: Copy = {
     about: "Picked Studio: kdo za ním stojí",
     faq: "Picked Studio: časté dotazy",
     contact: "Picked Studio: kontakt",
+    privacy: "Picked Studio: ochrana osobních údajů",
+    missing: "Picked Studio: stránka nenalezena",
   },
   nav: {
     home: "Úvod",
@@ -129,13 +141,14 @@ const cs: Copy = {
     about: "O nás",
     faq: "Dotazy",
     contact: "Kontakt",
+    privacy: "Ochrana osobních údajů",
+    missing: "Stránka nenalezena",
   },
   langLabel: "Jazyk",
   navLabel: "Hlavní menu",
   menu: "Menu",
   close: "Zavřít",
   cta: "Napište nám",
-  placeholder: "vzor",
   hero: {
     head: "Weby, které si lidé zapamatují.",
     line: "Navrhujeme weby, loga a vizuální styl na míru vaší firmě.",
@@ -144,7 +157,7 @@ const cs: Copy = {
   services: {
     head: "Co pro vás uděláme",
     intro:
-      "Každý projekt začínáme od nuly. Žádné šablony a nic, co by mohlo patřit komukoli jinému.",
+      "Každý projekt ladíme na míru vaší firmě: texty, barvy, rozložení i pohyb.",
     more: "Celý ceník",
     list: [
       {
@@ -223,7 +236,6 @@ const cs: Copy = {
     head: "Kdo za Picked stojí",
     role: "Designer",
     text: "Tři roky se věnuji navrhování webů, log a reklamních předmětů. Každý projekt vedu od prvního e-mailu až po hotovou věc, takže víte, s kým mluvíte. A když se to firmě hodí, přidám pohyb a 3D, jaké vidíte i tady.",
-    photo: "Místo pro fotku",
     more: "Více o nás",
     skillsHead: "Co dělám",
     skills: [
@@ -303,7 +315,7 @@ const cs: Copy = {
       },
       {
         q: "Jak se platí?",
-        a: "Podmínky platby domluvíme v nabídce, ještě než začneme.",
+        a: "Zálohu i zbytek platby domluvíme v nabídce, ještě než začneme. Výše zálohy záleží na velikosti a náročnosti projektu.",
       },
       {
         q: "Umíte web i v angličtině a němčině?",
@@ -321,7 +333,7 @@ const cs: Copy = {
   },
   ribbon: {
     lines: ["Weby, které si", "lidé zapamatují."],
-    caption: "Každý projekt začínáme od nuly.",
+    caption: "Každý web ladíme na míru vaší firmě.",
     tags: ["Weby", "Loga", "Tiskoviny", "3D"],
     reel: "Vyzkoušejte",
     scroll: "Scrollujte dolů",
@@ -348,17 +360,56 @@ const cs: Copy = {
     email: "E-mail",
     phone: "Telefon",
     ico: "IČO",
-    where: "Kde jsme",
-    whereValue: "Česko, na dálku pro celou Evropu",
+    owner: "Podnikatel",
+    seat: "Sídlo",
+    register: "Fyzická osoba zapsaná v živnostenském rejstříku.",
   },
+  privacy: {
+    head: "Ochrana osobních údajů",
+    line: "Jaké údaje od vás máme, proč a co s nimi děláme.",
+    list: [
+      {
+        name: "Kdo údaje spravuje",
+        text: "Štěpán Pilař, IČO 30410762, se sídlem Vondřichova 1551, Mladá Boleslav III, 293 01 Mladá Boleslav. Napsat můžete na info@picked.cz.",
+      },
+      {
+        name: "Jaké údaje a proč",
+        text: "Když nám napíšete nebo zavoláte, máme vaše jméno, kontakt a to, co nám sdělíte. Potřebujeme je, abychom vám odpověděli, připravili nabídku a splnili zakázku. Fakturační údaje zpracováváme, protože nám to ukládá zákon.",
+      },
+      {
+        name: "Jak dlouho je máme",
+        text: "Poptávky, ze kterých nic nevzejde, mažeme nejpozději do 12 měsíců. Údaje k zakázkám držíme po dobu zakázky a záruky, faktury tak dlouho, jak vyžadují daňové zákony.",
+      },
+      {
+        name: "Kdo další k nim má přístup",
+        text: "E-maily nám provozuje Web4U. Web běží na GitHub Pages (GitHub, USA), který kvůli bezpečnosti zaznamenává IP adresy návštěvníků. Údaje neprodáváme a nepoužíváme k rozesílání reklamy.",
+      },
+      {
+        name: "Cookies a měření",
+        text: "Web nepoužívá cookies ani měření návštěvnosti. Ve vašem prohlížeči si pamatuje jen zvolený jazyk. Co napíšete na stránce Vyzkoušejte, zůstane u vás a nikam se neposílá.",
+      },
+      {
+        name: "Vaše práva",
+        text: "Můžete chtít své údaje vidět, opravit, smazat, přenést nebo omezit jejich zpracování a můžete proti zpracování vznést námitku. Stačí napsat na info@picked.cz. Stížnost můžete podat u Úřadu pro ochranu osobních údajů (uoou.gov.cz).",
+      },
+    ],
+  },
+  missing: { head: "Tahle stránka tu není", line: "Odkaz je starý, nebo je v adrese překlep.", back: "Zpět na úvod" },
   footer: { rights: "Picked Studio", top: "Nahoru" },
 };
 
 const en: Copy = {
   htmlLang: "en",
-  title: "Picked Studio: websites, logos and visual identity, made to order",
-  description:
-    "We design websites, logos and visual identities for businesses in Czechia and abroad. Every project made to measure, no templates.",
+  pageText: {
+    home: "Websites, logos and visual identities tailored to your business. Based in Czechia, working across Europe.",
+    services: "What we make and what it costs: websites, advanced websites with an editing program, and logos.",
+    try: "Type your company name and build it out of points. Pick the colour, the type and the motion.",
+    about: "Picked is Štěpán Pilař: websites, logos, promotional material, motion and 3D.",
+    faq: "Editing the site, the domain, timing and payment: answers to what businesses ask most.",
+    contact: "Write to info@picked.cz or call. A few sentences about the business and what you need are enough.",
+    privacy: "How Picked Studio handles personal data.",
+    missing: "This page is not here.",
+  },
   pageTitle: {
     home: "Picked Studio: websites, logos and visual identity, made to order",
     services: "Picked Studio: services and pricing",
@@ -366,6 +417,8 @@ const en: Copy = {
     about: "Picked Studio: who is behind it",
     faq: "Picked Studio: questions",
     contact: "Picked Studio: contact",
+    privacy: "Picked Studio: privacy",
+    missing: "Picked Studio: page not found",
   },
   nav: {
     home: "Home",
@@ -374,13 +427,14 @@ const en: Copy = {
     about: "About",
     faq: "Questions",
     contact: "Contact",
+    privacy: "Privacy",
+    missing: "Page not found",
   },
   langLabel: "Language",
   navLabel: "Main menu",
   menu: "Menu",
   close: "Close",
   cta: "Write to us",
-  placeholder: "sample",
   hero: {
     head: "Websites people remember.",
     line: "We design websites, logos and visual identities made for your business.",
@@ -389,7 +443,7 @@ const en: Copy = {
   services: {
     head: "What we do for you",
     intro:
-      "Every project starts from zero. No templates, nothing that could belong to anyone else.",
+      "Every project is tailored to your business: the words, the colours, the layout and the motion.",
     more: "Full pricing",
     list: [
       {
@@ -468,7 +522,6 @@ const en: Copy = {
     head: "Who is behind Picked",
     role: "Designer",
     text: "For three years I have been designing websites, logos and promotional items. I take every project from the first email to the finished work, so you always know who you are talking to. And where it suits the business, I add motion and 3D like you see here.",
-    photo: "Space for a photo",
     more: "More about us",
     skillsHead: "What I do",
     skills: [
@@ -548,7 +601,7 @@ const en: Copy = {
       },
       {
         q: "How do we pay?",
-        a: "We agree on payment terms in the quote, before we start.",
+        a: "We agree on the deposit and the rest of the payment in the quote, before we start. The deposit depends on how large and demanding the project is.",
       },
       {
         q: "Can the website be in English and German too?",
@@ -566,7 +619,7 @@ const en: Copy = {
   },
   ribbon: {
     lines: ["Websites people", "remember."],
-    caption: "Every project starts from zero.",
+    caption: "Every website, tailored to your business.",
     tags: ["Websites", "Logos", "Print", "3D"],
     reel: "Try it",
     scroll: "Scroll down",
@@ -593,17 +646,56 @@ const en: Copy = {
     email: "Email",
     phone: "Phone",
     ico: "Company ID",
-    where: "Where we are",
-    whereValue: "Czechia, working remotely across Europe",
+    owner: "Business owner",
+    seat: "Registered office",
+    register: "Sole trader, entered in the Czech trade register.",
   },
+  privacy: {
+    head: "Privacy",
+    line: "What data we have from you, why, and what we do with it.",
+    list: [
+      {
+        name: "Who is responsible",
+        text: "Štěpán Pilař, company ID (IČO) 30410762, registered office Vondřichova 1551, Mladá Boleslav III, 293 01 Mladá Boleslav, Czechia. You can write to info@picked.cz.",
+      },
+      {
+        name: "What data and why",
+        text: "When you write or call, we have your name, your contact and what you tell us. We need it to reply, prepare a quote and do the work. We process billing details because the law requires it.",
+      },
+      {
+        name: "How long we keep it",
+        text: "Enquiries that lead to nothing are deleted within 12 months at the latest. Project data is kept for the length of the project and its warranty, invoices for as long as tax law requires.",
+      },
+      {
+        name: "Who else has access",
+        text: "Our email is run by Web4U. The website runs on GitHub Pages (GitHub, USA), which logs visitors' IP addresses for security. We do not sell data or use it for mailings.",
+      },
+      {
+        name: "Cookies and analytics",
+        text: "The site uses no cookies and no analytics. Your browser only remembers the language you chose. What you type on the Try it page stays with you and is not sent anywhere.",
+      },
+      {
+        name: "Your rights",
+        text: "You can ask to see, correct, delete or transfer your data or restrict its processing, and you can object to it. Just write to info@picked.cz. You can also complain to the Czech Office for Personal Data Protection (uoou.gov.cz).",
+      },
+    ],
+  },
+  missing: { head: "This page is not here", line: "The link is old, or there is a typo in the address.", back: "Back to the home page" },
   footer: { rights: "Picked Studio", top: "Back to top" },
 };
 
 const de: Copy = {
   htmlLang: "de",
-  title: "Picked Studio: Websites, Logos und Erscheinungsbild nach Maß",
-  description:
-    "Wir gestalten Websites, Logos und Erscheinungsbilder für Firmen in Tschechien und im Ausland. Jedes Projekt nach Maß, ohne Vorlagen.",
+  pageText: {
+    home: "Websites, Logos und Erscheinungsbilder, abgestimmt auf Ihre Firma. Aus Tschechien für ganz Europa.",
+    services: "Was wir machen und was es kostet: Websites, erweiterte Websites mit Bearbeitungsprogramm und Logos.",
+    try: "Schreiben Sie Ihren Firmennamen und bauen Sie ihn aus Punkten. Farbe, Schrift und Bewegung wählen Sie.",
+    about: "Hinter Picked steht Štěpán Pilař: Websites, Logos, Werbematerial, Bewegung und 3D.",
+    faq: "Bearbeitung, Domain, Termine und Bezahlung: Antworten auf die häufigsten Fragen von Firmen.",
+    contact: "Schreiben Sie an info@picked.cz oder rufen Sie an. Ein paar Sätze über Ihre Firma genügen.",
+    privacy: "Wie Picked Studio mit personenbezogenen Daten umgeht.",
+    missing: "Diese Seite gibt es hier nicht.",
+  },
   pageTitle: {
     home: "Picked Studio: Websites, Logos und Erscheinungsbild nach Maß",
     services: "Picked Studio: Leistungen und Preise",
@@ -611,6 +703,8 @@ const de: Copy = {
     about: "Picked Studio: wer dahintersteht",
     faq: "Picked Studio: häufige Fragen",
     contact: "Picked Studio: Kontakt",
+    privacy: "Picked Studio: Datenschutz",
+    missing: "Picked Studio: Seite nicht gefunden",
   },
   nav: {
     home: "Start",
@@ -619,13 +713,14 @@ const de: Copy = {
     about: "Über uns",
     faq: "Fragen",
     contact: "Kontakt",
+    privacy: "Datenschutz",
+    missing: "Seite nicht gefunden",
   },
   langLabel: "Sprache",
   navLabel: "Hauptmenü",
   menu: "Menü",
   close: "Schließen",
   cta: "Schreiben Sie uns",
-  placeholder: "Muster",
   hero: {
     head: "Websites, die man nicht vergisst.",
     line: "Wir gestalten Websites, Logos und Erscheinungsbilder nach Maß für Ihre Firma.",
@@ -634,7 +729,7 @@ const de: Copy = {
   services: {
     head: "Was wir für Sie tun",
     intro:
-      "Jedes Projekt beginnt bei null. Keine Vorlagen, nichts, was auch jemand anderem gehören könnte.",
+      "Jedes Projekt stimmen wir auf Ihre Firma ab: Texte, Farben, Aufbau und Bewegung.",
     more: "Alle Preise",
     list: [
       {
@@ -713,7 +808,6 @@ const de: Copy = {
     head: "Wer hinter Picked steht",
     role: "Designer",
     text: "Seit drei Jahren gestalte ich Websites, Logos und Werbeartikel. Jedes Projekt begleite ich von der ersten E-Mail bis zum fertigen Ergebnis, Sie wissen also immer, mit wem Sie sprechen. Und wo es zur Firma passt, kommen Bewegung und 3D dazu, wie Sie sie hier sehen.",
-    photo: "Platz für ein Foto",
     more: "Mehr über uns",
     skillsHead: "Was ich mache",
     skills: [
@@ -793,7 +887,7 @@ const de: Copy = {
       },
       {
         q: "Wie wird bezahlt?",
-        a: "Die Zahlungsbedingungen vereinbaren wir im Angebot, bevor wir beginnen.",
+        a: "Anzahlung und Restbetrag vereinbaren wir im Angebot, bevor wir beginnen. Die Höhe der Anzahlung hängt von Größe und Aufwand des Projekts ab.",
       },
       {
         q: "Geht die Website auch auf Englisch und Deutsch?",
@@ -811,7 +905,7 @@ const de: Copy = {
   },
   ribbon: {
     lines: ["Websites, die man", "nicht vergisst."],
-    caption: "Jedes Projekt beginnt bei null.",
+    caption: "Jede Website, abgestimmt auf Ihre Firma.",
     tags: ["Websites", "Logos", "Print", "3D"],
     reel: "Ausprobieren",
     scroll: "Nach unten scrollen",
@@ -838,9 +932,41 @@ const de: Copy = {
     email: "E-Mail",
     phone: "Telefon",
     ico: "Firmen-ID",
-    where: "Wo wir sind",
-    whereValue: "Tschechien, aus der Ferne für ganz Europa",
+    owner: "Inhaber",
+    seat: "Sitz",
+    register: "Einzelunternehmer, eingetragen im tschechischen Gewerberegister.",
   },
+  privacy: {
+    head: "Datenschutz",
+    line: "Welche Daten wir von Ihnen haben, warum und was wir damit tun.",
+    list: [
+      {
+        name: "Wer verantwortlich ist",
+        text: "Štěpán Pilař, Firmen-ID (IČO) 30410762, Sitz Vondřichova 1551, Mladá Boleslav III, 293 01 Mladá Boleslav, Tschechien. Sie erreichen uns unter info@picked.cz.",
+      },
+      {
+        name: "Welche Daten und warum",
+        text: "Wenn Sie schreiben oder anrufen, haben wir Ihren Namen, Ihren Kontakt und das, was Sie uns mitteilen. Wir brauchen es, um zu antworten, ein Angebot zu erstellen und den Auftrag zu erfüllen. Rechnungsdaten verarbeiten wir, weil das Gesetz es verlangt.",
+      },
+      {
+        name: "Wie lange wir sie behalten",
+        text: "Anfragen, aus denen nichts wird, löschen wir spätestens nach 12 Monaten. Projektdaten behalten wir für die Dauer des Auftrags und der Gewährleistung, Rechnungen so lange, wie es das Steuerrecht verlangt.",
+      },
+      {
+        name: "Wer sonst Zugriff hat",
+        text: "Unsere E-Mails betreibt Web4U. Die Website läuft auf GitHub Pages (GitHub, USA), das aus Sicherheitsgründen die IP-Adressen der Besucher protokolliert. Wir verkaufen keine Daten und verschicken damit keine Werbung.",
+      },
+      {
+        name: "Cookies und Statistik",
+        text: "Die Website nutzt weder Cookies noch Besucherstatistik. Ihr Browser merkt sich nur die gewählte Sprache. Was Sie auf der Seite Ausprobieren schreiben, bleibt bei Ihnen und wird nirgendwohin gesendet.",
+      },
+      {
+        name: "Ihre Rechte",
+        text: "Sie können Ihre Daten einsehen, berichtigen, löschen, übertragen oder ihre Verarbeitung einschränken lassen und ihr widersprechen. Schreiben Sie einfach an info@picked.cz. Beschweren können Sie sich bei der tschechischen Datenschutzbehörde (uoou.gov.cz).",
+      },
+    ],
+  },
+  missing: { head: "Diese Seite gibt es hier nicht", line: "Der Link ist veraltet oder in der Adresse steckt ein Tippfehler.", back: "Zur Startseite" },
   footer: { rights: "Picked Studio", top: "Nach oben" },
 };
 
@@ -851,10 +977,9 @@ function initialLang(): Lang {
   if (fromUrl && (LANGS as string[]).includes(fromUrl)) return fromUrl as Lang;
   const saved = window.localStorage.getItem("picked-lang");
   if (saved && (LANGS as string[]).includes(saved)) return saved as Lang;
-  const nav = navigator.language.slice(0, 2);
-  if (nav === "de") return "de";
-  if (nav === "cs" || nav === "sk") return "cs";
-  return "en";
+  // The plain address is always Czech. Guessing from the browser would show the English page
+  // to Google, which reads the site with an English browser.
+  return "cs";
 }
 
 const LangContext = createContext<{
@@ -868,9 +993,6 @@ export function LangProvider({ children }: { children: ReactNode }) {
   const t = COPY[lang];
   useEffect(() => {
     document.documentElement.lang = t.htmlLang;
-    document
-      .querySelector('meta[name="description"]')
-      ?.setAttribute("content", t.description);
     window.localStorage.setItem("picked-lang", lang);
     const url = new URL(window.location.href);
     // Czech is the default, so its address stays clean; EN and DE keep ?lang= for shareable links.

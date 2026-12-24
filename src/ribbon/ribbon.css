@@ -3,7 +3,7 @@
 
 .rb {
   position: relative;
-  height: 900vh;
+  height: 600vh;
   margin-top: calc(-1 * var(--site-nav-h));
   display: block;
 }

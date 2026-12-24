@@ -10,7 +10,6 @@ import { Divider } from "@astryxdesign/core/Divider";
 import { List, ListItem } from "@astryxdesign/core/List";
 import { Card } from "@astryxdesign/core/Card";
 import { Grid } from "@astryxdesign/core/Grid";
-import { Token } from "@astryxdesign/core/Token";
 import { TextInput } from "@astryxdesign/core/TextInput";
 import { Slider } from "@astryxdesign/core/Slider";
 import { Collapsible, CollapsibleGroup } from "@astryxdesign/core/Collapsible";
@@ -130,17 +129,6 @@ function useSections(page: PageId) {
       reveal.forEach((t) => t.kill());
     };
   }, [page]);
-}
-
-/** A detail the owner still has to fill in, marked so it never passes for real. */
-function Placeholder({ value }: { value: string }) {
-  const { t } = useLang();
-  return (
-    <HStack gap={1.5} vAlign="center" wrap="wrap">
-      <Text type="large">{value}</Text>
-      <Token label={t.placeholder} size="sm" color="yellow" />
-    </HStack>
-  );
 }
 
 /** One full-height stop: the text on the left, the points take `shape` on the right. */
@@ -476,20 +464,15 @@ function Closing() {
   );
 }
 
-/** The founder: photo slot, name, role and the short story. */
+/** The founder: the photo once there is one, name, role and the short story. */
 function Person() {
   const { t } = useLang();
   return (
     <VStack gap={5}>
       <HStack gap={5} vAlign="center" wrap="wrap">
-        <VStack className="about__photo" hAlign="center" vAlign="center" gap={2} padding={3}>
-          <Text type="supporting" color="secondary">
-            {t.about.photo}
-          </Text>
-          <Token label={t.placeholder} size="sm" color="yellow" />
-        </VStack>
+        {CONTACT.photo && <img className="about__photo" src={CONTACT.photo} alt={CONTACT.name} />}
         <VStack gap={1}>
-          <Placeholder value={CONTACT.name} />
+          <Text type="large">{CONTACT.name}</Text>
           <Text color="secondary">{t.about.role}</Text>
         </VStack>
       </HStack>
@@ -729,6 +712,9 @@ function Contact() {
         <Text type="large">{CONTACT.phone}</Text>
       </a>,
     ],
+    [t.contact.owner, <Text type="large">{CONTACT.name}</Text>],
+    [t.contact.ico, <Text type="large">{CONTACT.ico}</Text>],
+    [t.contact.seat, <Text type="large">{CONTACT.address}</Text>],
   ];
   return (
     <Stop id="top" shape="at" wide>
@@ -742,9 +728,47 @@ function Contact() {
             {value}
           </VStack>
         ))}
+        <Text type="supporting" color="secondary">
+          {t.contact.register}
+        </Text>
       </VStack>
       <HStack>
         <WriteToUs />
+      </HStack>
+    </Stop>
+  );
+}
+
+/* Privacy */
+
+function Privacy() {
+  const { t } = useLang();
+  return (
+    <Stop id="top" shape="field" wide>
+      <Intro head={t.privacy.head} line={t.privacy.line} level={1} />
+      {t.privacy.list.map((s) => (
+        <VStack key={s.name} gap={2}>
+          <Text as="h2" type="large" weight="semibold" className="legal__head">
+            {s.name}
+          </Text>
+          <Text color="secondary" as="p" display="block" textWrap="pretty">
+            {s.text}
+          </Text>
+        </VStack>
+      ))}
+    </Stop>
+  );
+}
+
+/* An address that does not exist */
+
+function Missing() {
+  const { t } = useLang();
+  return (
+    <Stop id="top" shape="question" wide>
+      <Intro head={t.missing.head} line={t.missing.line} level={1} />
+      <HStack>
+        <Button label={t.missing.back} variant="primary" size="lg" href={PATHS.home} />
       </HStack>
     </Stop>
   );
@@ -776,7 +800,11 @@ function Footer() {
       {/* Bottom: the year on one side, the language and the way back up on the other. */}
       <HStack className="footer__bottom" hAlign="between" vAlign="center" gap={4} wrap="wrap">
         <Text type="supporting" color="secondary" className="footer__year">
-          © {new Date().getFullYear()} {t.footer.rights}
+          © {new Date().getFullYear()} {t.footer.rights} · {CONTACT.name} · {t.contact.ico} {CONTACT.ico}
+          {" · "}
+          <a className="footer__legal" href={PATHS.privacy}>
+            {t.nav.privacy}
+          </a>
         </Text>
         <HStack className="footer__tools" gap={3} vAlign="center" hAlign="between">
           <LanguageSwitch />
@@ -800,6 +828,8 @@ const PAGE_VIEW: Record<PageId, () => ReactNode> = {
   about: About,
   faq: Faq,
   contact: Contact,
+  privacy: Privacy,
+  missing: Missing,
 };
 
 export function App() {
@@ -809,6 +839,7 @@ export function App() {
   useSections(page);
   useEffect(() => {
     document.title = t.pageTitle[page];
+    document.querySelector('meta[name="description"]')?.setAttribute("content", t.pageText[page]);
   }, [page, t]);
   const View = PAGE_VIEW[page];
   return (

@@ -17,13 +17,16 @@ export const PATHS: Record<PageId, string> = {
   about: "/o-nas/",
   faq: "/dotazy/",
   contact: "/kontakt/",
+  privacy: "/soukromi/",
+  // GitHub Pages answers an unknown address with this file.
+  missing: "/404.html",
 };
 
 export const PAGES = Object.keys(PATHS) as PageId[];
 
 function pageFromPath(path: string): PageId {
-  const clean = path.endsWith("/") ? path : `${path}/`;
-  return PAGES.find((p) => p !== "home" && PATHS[p] === clean) ?? "home";
+  const clean = path.replace(/index\.html$/, "").replace(/\/?$/, "/");
+  return PAGES.find((p) => PATHS[p] === clean) ?? "missing";
 }
 
 const RouteContext = createContext<{ page: PageId; go: (p: PageId, hash?: string) => void } | null>(null);
