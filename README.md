@@ -31,7 +31,7 @@ Jazyk se volí přepínačem, uloží se a jde i přes adresu: `?lang=cs`, `?lan
 | --- | --- |
 | Fotka na O nás | uložit do `public/` (třeba `foto.jpg`) a v `src/i18n.tsx` nastavit `CONTACT.photo: "/foto.jpg"`. Dokud je prázdné, stránka fotku neukazuje. |
 
-Jméno, IČO, sídlo, e-mail a telefon jsou v `src/i18n.tsx`, objekt `CONTACT`. Když se změní sídlo, upravte ho i v textu `privacy` ve všech třech jazycích.
+Jméno, IČO, e-mail a telefon jsou v `src/i18n.tsx`, objekt `CONTACT`. Jméno a IČO jsou i v textu `privacy` ve všech třech jazycích.
 
 Ceny se mění v `src/i18n.tsx`, `pricing.list`; jsou zmíněné i v `pageText` a `index.text`.
 

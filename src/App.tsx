@@ -714,7 +714,7 @@ function Contact() {
     ],
     [t.contact.owner, <Text type="large">{CONTACT.name}</Text>],
     [t.contact.ico, <Text type="large">{CONTACT.ico}</Text>],
-    [t.contact.seat, <Text type="large">{CONTACT.address}</Text>],
+    [t.contact.meet, <Text type="large">{t.contact.meetValue}</Text>],
   ];
   return (
     <Stop id="top" shape="at" wide>
